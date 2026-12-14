@@ -70,9 +70,6 @@ Deployed on Vercel; every push to `main` triggers a new production build.
 
 Portfolio bilingue de Wajih Aouida, data scientist et ingénieur IA/ML (Paris). Le code se lance avec `npm install` puis `npm run dev`. Les textes se modifient dans `src/lib/data.ts` (anglais) et `src/lib/data.fr.ts` (français).
 
-## Credits
-
-The design and the base code come from the open-source portfolio of Aditya Singh Rajput, reused with his permission. All content (texts, projects, links, photos) belongs to Wajih Aouida and has been rewritten for this portfolio.
 
 ## License
 
