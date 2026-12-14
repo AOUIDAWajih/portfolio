@@ -230,6 +230,6 @@ export const navLinks: NavLink[] = [
 export const certifications: Certification[] = [
   { name: "Artificial Intelligence Fundamentals", issuer: "IBM SkillsBuild", year: "Jun 2025", icon: "ibm", color: "#1F70C1", credentialUrl: "https://www.credly.com/badges/bb75a64d-7477-4d20-9ad5-af747f0865e0" },
   { name: "Data Fundamentals", issuer: "IBM SkillsBuild", year: "Jul 2025", icon: "ibm", color: "#1F70C1", credentialUrl: "https://www.credly.com/badges/907e50da-dd10-4599-8312-469654e04731" },
-  { name: "Power BI", issuer: "365 Data Science", year: "Nov 2025", icon: "365", color: "#0F8F6B", credentialUrl: "" },
-  { name: "Product Management for AI & Data Science", issuer: "365 Data Science", year: "Nov 2025", icon: "365", color: "#0F8F6B", credentialUrl: "" },
+  { name: "Power BI", issuer: "365 Data Science", year: "Nov 2025", icon: "365", color: "#0F8F6B", credentialUrl: "https://learn.365datascience.com/c/01387c500b/" },
+  { name: "Product Management for AI & Data Science", issuer: "365 Data Science", year: "Nov 2025", icon: "365", color: "#0F8F6B", credentialUrl: "https://learn.365datascience.com/c/bd77916d44/" },
 ];
