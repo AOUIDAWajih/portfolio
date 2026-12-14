@@ -1,30 +1,45 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import "./avatar-ticker.css";
 
 interface AvatarTickerProps {
-  label?: string;
   className?: string;
 }
 
-const AVATARS = [
-  { src: "/avatars/avatar-1.jpg", alt: "Collaborator 1" },
-  { src: "/avatars/avatar-2.jpg", alt: "Collaborator 2" },
-  { src: "/avatars/avatar-3.jpg", alt: "Collaborator 3" },
-  { src: "/avatars/avatar-4.jpg", alt: "Wajih Aouida" },
-  { src: "/avatars/avatar-5.jpg", alt: "Collaborator 5" },
-  { src: "/avatars/avatar-6.jpg", alt: "Collaborator 6" },
+// Pastilles de technologies (à la place des avatars) : initiales + couleur de la marque.
+const BADGES = [
+  { text: "Py", name: "Python", bg: "#3776AB" },
+  { text: "PT", name: "PyTorch", bg: "#EE4C2C" },
+  { text: "TF", name: "TensorFlow", bg: "#FF6F00" },
+  { text: "LC", name: "LangChain", bg: "#1C3C3C" },
+  { text: "HF", name: "Hugging Face", bg: "#D9A800" },
+  { text: "SQL", name: "SQL", bg: "#4169E1" },
 ];
 
-export default function AvatarTicker({
-  label = "Trusted by solopreneurs",
-  className = "",
-}: AvatarTickerProps) {
+function Track({ id, hidden = false }: { id: string; hidden?: boolean }) {
+  return (
+    <div
+      className="flex items-center gap-1 sm:gap-1.5 pr-1 sm:pr-1.5 shrink-0"
+      aria-hidden={hidden || undefined}
+    >
+      {BADGES.map((b) => (
+        <div
+          key={`${id}-${b.name}`}
+          title={b.name}
+          className="relative flex w-7 h-7 sm:w-8 sm:h-8 items-center justify-center rounded-full border-[1.5px] border-white shadow-xs shrink-0 text-[9px] sm:text-[10px] font-bold text-white"
+          style={{ backgroundColor: b.bg }}
+        >
+          {b.text}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function AvatarTicker({ className = "" }: AvatarTickerProps) {
   return (
     <div className={`avatar-ticker-wrap flex flex-col gap-1 select-none ${className}`}>
-      {/* Self-contained keyframe styles to guarantee 0-dependency instant animation */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -50,7 +65,6 @@ export default function AvatarTicker({
         }}
       />
 
-      {/* Ticker viewport with Makro-style gradient edge fade */}
       <div
         className="relative w-[140px] sm:w-[150px] h-7 sm:h-8 overflow-hidden pointer-events-auto"
         style={{
@@ -59,55 +73,12 @@ export default function AvatarTicker({
           maskImage:
             "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
         }}
-        title="Trusted by solopreneurs"
       >
-        {/* Infinite scrolling track */}
         <div className="avatar-ticker-track">
-          {/* Track 1 */}
-          <div className="flex items-center gap-1 sm:gap-1.5 pr-1 sm:pr-1.5 shrink-0">
-            {AVATARS.map((avatar, idx) => (
-              <div
-                key={`track-1-${idx}`}
-                className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[1.5px] border-white shadow-xs shrink-0 overflow-hidden bg-[#e5e7eb]"
-              >
-                <Image
-                  src={avatar.src}
-                  alt={avatar.alt}
-                  fill
-                  sizes="32px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Track 2 (duplicate for seamless mathematical loop) */}
-          <div
-            className="flex items-center gap-1 sm:gap-1.5 pr-1 sm:pr-1.5 shrink-0"
-            aria-hidden="true"
-          >
-            {AVATARS.map((avatar, idx) => (
-              <div
-                key={`track-2-${idx}`}
-                className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full border-[1.5px] border-white shadow-xs shrink-0 overflow-hidden bg-[#e5e7eb]"
-              >
-                <Image
-                  src={avatar.src}
-                  alt={avatar.alt}
-                  fill
-                  sizes="32px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
+          <Track id="t1" />
+          <Track id="t2" hidden />
         </div>
       </div>
-
-      {/* Caption matching Makro editorial typography */}
-      <span className="text-xs sm:text-[12px] text-[#71747d] font-normal tracking-tight">
-        {label}
-      </span>
     </div>
   );
 }

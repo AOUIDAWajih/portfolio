@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
+import { useLang } from "@/lib/i18n";
 import "./preloader.css";
 
 /**
@@ -138,6 +139,7 @@ const FULL_NAME_CHARS = "WAJIH AOUIDA".split("");
 const FULL_CURTAIN_PATH = "M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z";
 
 export default function Preloader() {
+  const { t } = useLang();
   const [isRemoved, setIsRemoved] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -423,7 +425,7 @@ export default function Preloader() {
       id="preloader-container"
       ref={containerRef}
       aria-label="Loading Portfolio"
-      title="Click anywhere to enter"
+      title={t("Click anywhere to enter", "Cliquez n'importe où pour entrer")}
       onClick={triggerExitCurtain}
     >
       {/* 3-Layer Elastic Viscous Curtain */}
@@ -566,7 +568,7 @@ export default function Preloader() {
         <div className="pl-track">
           <div ref={progressLineRef} className="pl-fill" />
         </div>
-        <span className="pl-skip-hint">Click anywhere to enter</span>
+        <span className="pl-skip-hint">{t("Click anywhere to enter", "Cliquez n'importe où pour entrer")}</span>
       </div>
     </div>
   );

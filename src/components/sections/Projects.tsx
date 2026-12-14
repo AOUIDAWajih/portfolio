@@ -4,6 +4,8 @@ import React, { useState, useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, isReducedMotion } from "@/lib/gsap";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
 import { attachHeadingTilt } from "@/lib/useHeadingTilt";
+import { useLang } from "@/lib/i18n";
+import { projectsFr } from "@/lib/data.fr";
 import SharinganLoader from "@/components/ui/SharinganLoader";
 import Image from "next/image";
 import { GithubIcon } from "@/components/ui/GithubIcon";
@@ -231,6 +233,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
 ];
 
 export default function Projects() {
+  const { t, lang } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -393,7 +396,7 @@ export default function Projects() {
           <h2 className="projects-display-heading font-dm-serif text-6xl sm:text-8xl md:text-9xl lg:text-[108px] text-[#26352A] tracking-[-0.02em] leading-none select-none cursor-default">
             <span className="inline-block overflow-hidden py-2 px-3">
               <span className="projects-word-reveal inline-block will-change-transform italic font-normal text-[#5A6E52] drop-shadow-[0_2px_15px_rgba(90,110,82,0.25)]">
-                Projects
+                {t("Projects", "Projets")}
               </span>
             </span>
           </h2>
@@ -401,7 +404,7 @@ export default function Projects() {
 
         {/* Purani Tagline (Original Production AI Architecture Subtitle) */}
         <p className="projects-subtitle text-[#737D70] max-w-xl text-center text-xs sm:text-sm font-mono tracking-wider uppercase leading-relaxed">
-          Production-grade AI architectures · Scalable distributed systems
+          {t("Machine learning, LLM and RAG · From notebook to production", "Machine learning, LLM et RAG · Du notebook à la production")}
         </p>
       </div>
 
@@ -410,7 +413,19 @@ export default function Projects() {
           0-lag native CSS stacking with tiered offsets
           ======================================================== */}
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
-        {PROJECT_SHOWCASES.map((project, index) => {
+        {PROJECT_SHOWCASES.map((baseProject, index) => {
+          const fr = lang === "fr" ? projectsFr[baseProject.id] : undefined;
+          const project: ProjectShowcase = fr
+            ? {
+                ...baseProject,
+                tag: fr.tag,
+                subtitle: fr.subtitle,
+                description: fr.description,
+                pills: fr.pills ?? baseProject.pills,
+                categoryBadge: fr.categoryBadge ?? baseProject.categoryBadge,
+                metrics: baseProject.metrics.map((m, i) => ({ ...m, label: fr.metricLabels?.[i] ?? m.label })),
+              }
+            : baseProject;
           const currentTab = activeTab[project.id] || "overview";
 
           return (
@@ -460,7 +475,7 @@ export default function Projects() {
                               : "text-[#737D70] hover:text-[#26352A]"
                           }`}
                         >
-                          Overview
+                          {t("Overview", "Aperçu")}
                         </button>
                         <button
                           type="button"
@@ -471,7 +486,7 @@ export default function Projects() {
                               : "text-[#737D70] hover:text-[#26352A]"
                           }`}
                         >
-                          Architecture & Stack
+                          {t("Architecture & Stack", "Architecture et stack")}
                         </button>
                       </div>
 
@@ -512,7 +527,7 @@ export default function Projects() {
                       {currentTab === "tech" && (
                         <div className="space-y-4 animate-in fade-in duration-200">
                           <p className="text-xs font-mono uppercase tracking-wider text-[#737D70] font-semibold">
-                            Core Engineering Stack:
+                            {t("Core Engineering Stack:", "Stack technique :")}
                           </p>
                           <div className="flex flex-wrap gap-2">
                             {project.techStack.map((tech, tIdx) => (
@@ -557,7 +572,7 @@ export default function Projects() {
                             title="Visit Live Application"
                           >
                             <ExternalLink size={13} className="text-[#DCE8D3] transition-transform duration-200 group-hover:scale-110" />
-                            <span>Live Demo</span>
+                            <span>{t("Live Demo", "Voir le site")}</span>
                             <ArrowUpRight size={13} className="text-white/60 group-hover:text-white transition-colors" />
                           </a>
                         )}
@@ -571,7 +586,7 @@ export default function Projects() {
                           title="View Source on GitHub"
                         >
                           <GithubIcon size={14} className="text-[#26352A] transition-transform duration-200 group-hover:scale-110" />
-                          <span>View Code</span>
+                          <span>{t("View Code", "Voir le code")}</span>
                           <ArrowUpRight size={13} className="text-[#26352A]/60 group-hover:text-[#26352A] transition-colors" />
                         </a>
                         )}

@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
+import { useLang } from "@/lib/i18n";
 import { personal } from "@/lib/data";
 import { validateContactForm, sanitizeInput } from "@/lib/validation";
 import {
@@ -30,6 +31,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/GithubIcon";
  */
 
 export default function Contact() {
+  const { t } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
   usePauseOffscreenAnimation(sectionRef);
 
@@ -123,7 +125,7 @@ export default function Contact() {
       }
     } catch {
       setStatus("error");
-      setErrorMessage("Could not send directly via form. You can send your message directly using the buttons below:");
+      setErrorMessage(t("Could not send directly via form. You can send your message directly using the buttons below:", "Envoi impossible depuis le formulaire. Vous pouvez m'écrire directement avec les boutons ci-dessous :"));
     }
   };
 
@@ -152,14 +154,14 @@ export default function Contact() {
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#8b5a2b]/20 bg-stone-50 shadow-xs mb-3"
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8b5a2b] font-semibold">
-              ✦ Correspondence ✦
+              {t("✦ Correspondence ✦", "✦ Correspondance ✦")}
             </span>
           </motion.div>
           <h2
-            aria-label="Get in Touch"
+            aria-label={t("Get in Touch", "Me contacter")}
             className="font-editorial text-4xl sm:text-5xl md:text-6xl text-[#2c1810] tracking-tight leading-tight flex items-center justify-center gap-x-3"
           >
-            {["Get", "in", "Touch"].map((word, idx) => (
+            {t("Get in Touch", "Me contacter").split(" ").map((word, idx) => (
               <motion.span
                 key={word}
                 initial={{ opacity: 0, y: 22, rotateX: 35, filter: "blur(4px)" }}
@@ -217,11 +219,13 @@ export default function Contact() {
 
                   <div className="space-y-1">
                     <h4 className="font-editorial text-2xl sm:text-3xl text-[#2c1810]">
-                      Message Dispatched
+                      {t("Message Dispatched", "Message envoyé")}
                     </h4>
                     <p className="text-sm text-[#5c371e]/85 leading-relaxed">
-                      Thank you, <span className="font-semibold text-[#2c1810]">{formData.name}</span>. Your words have reached my desk. I shall reply to{" "}
-                      <span className="font-medium underline decoration-[#2c1810]/30">{formData.email}</span> shortly.
+                      {t("Thank you, ", "Merci, ")}<span className="font-semibold text-[#2c1810]">{formData.name}</span>
+                      {t(". Your words have reached my desk. I shall reply to ", ". Votre message m'est bien parvenu. Je vous répondrai à ")}
+                      <span className="font-medium underline decoration-[#2c1810]/30">{formData.email}</span>
+                      {t(" shortly.", " très bientôt.")}
                     </p>
                   </div>
 
@@ -234,7 +238,7 @@ export default function Contact() {
                       }}
                       className="text-xs font-mono uppercase tracking-wider text-[#5c371e] hover:text-[#2c1810] underline underline-offset-4 cursor-pointer"
                     >
-                      ← Send Another Note
+                      {t("← Send Another Note", "← Envoyer un autre message")}
                     </button>
                   </div>
                 </motion.div>
@@ -246,10 +250,10 @@ export default function Contact() {
                   <div className="lg:col-span-5 flex flex-col justify-between space-y-6 pt-2">
                     <div className="space-y-3">
                       <h3 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#2c1810] tracking-tight leading-[1.1]">
-                        Let&apos;s Connect.
+                        {t("Let's Connect.", "Parlons-en.")}
                       </h3>
                       <p className="text-sm sm:text-base text-[#5c371e]/85 leading-relaxed max-w-sm">
-                        Have an opportunity, an ambitious collaboration, or a quick question? Drop a message and let&apos;s discuss.
+                        {t("Have an opportunity, an ambitious collaboration, or a quick question? Drop a message and let's discuss.", "Une opportunité, une collaboration ou une simple question ? Écrivez-moi et discutons-en.")}
                       </p>
                     </div>
 
@@ -261,7 +265,7 @@ export default function Contact() {
                           type="button"
                           onClick={handleCopyEmail}
                           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/55 hover:bg-white/85 border border-[#5c371e]/20 text-[#2c1810] font-mono text-xs transition-colors cursor-pointer group shadow-xs"
-                          title="Click to copy email address"
+                          title={t("Click to copy email address", "Cliquer pour copier l'email")}
                         >
                           <Mail size={13} className="text-[#8b5a2b]" />
                           <span>{personal.email}</span>
@@ -332,14 +336,14 @@ export default function Contact() {
                             htmlFor="parchment-name"
                             className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5c371e]"
                           >
-                            Your Name
+                            {t("Your Name", "Votre nom")}
                           </label>
                           <input
                             id="parchment-name"
                             type="text"
                             required
                             maxLength={100}
-                            placeholder="Alex Rivera"
+                            placeholder="Camille Martin"
                             value={formData.name}
                             onChange={(e) => {
                               setFormData({ ...formData, name: e.target.value });
@@ -356,14 +360,14 @@ export default function Contact() {
                             htmlFor="parchment-email"
                             className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5c371e]"
                           >
-                            Your Email
+                            {t("Your Email", "Votre email")}
                           </label>
                           <input
                             id="parchment-email"
                             type="email"
                             required
                             maxLength={120}
-                            placeholder="alex@example.com"
+                            placeholder="camille@exemple.fr"
                             value={formData.email}
                             onChange={(e) => {
                               setFormData({ ...formData, email: e.target.value });
@@ -382,14 +386,14 @@ export default function Contact() {
                           htmlFor="parchment-message"
                           className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5c371e]"
                         >
-                          Message
+                          {t("Message", "Message")}
                         </label>
                         <textarea
                           id="parchment-message"
                           required
                           maxLength={2000}
                           rows={3}
-                          placeholder="Tell me about your project, idea, or questions..."
+                          placeholder={t("Tell me about your project, idea, or questions...", "Parlez-moi de votre projet, de votre idée ou de vos questions...")}
                           value={formData.message}
                           onChange={(e) => {
                             setFormData({ ...formData, message: e.target.value });
@@ -412,7 +416,7 @@ export default function Contact() {
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2c1810] text-[#FAF7F2] font-mono text-[11px] font-medium hover:bg-[#1a0e0a] transition-colors"
                             >
                               <Mail size={12} />
-                              <span>Open in Mail App</span>
+                              <span>{t("Open in Mail App", "Ouvrir ma messagerie")}</span>
                               <ArrowUpRight size={10} />
                             </a>
                             <a
@@ -421,7 +425,7 @@ export default function Contact() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#2c1810]/30 text-[#2c1810] font-mono text-[11px] font-medium hover:bg-stone-50 transition-colors"
                             >
-                              <span>Open in Gmail Web</span>
+                              <span>{t("Open in Gmail Web", "Ouvrir Gmail")}</span>
                               <ArrowUpRight size={10} />
                             </a>
                           </div>
@@ -440,12 +444,12 @@ export default function Contact() {
                           {status === "submitting" ? (
                             <>
                               <Loader2 size={14} className="animate-spin text-[#FAF7F2]" />
-                              <span>Sending...</span>
+                              <span>{t("Sending...", "Envoi...")}</span>
                             </>
                           ) : (
                             <>
                               <Send size={13} className="text-[#FAF7F2]/90 group-hover:translate-x-0.5 transition-transform" />
-                              <span>Send Message</span>
+                              <span>{t("Send Message", "Envoyer le message")}</span>
                             </>
                           )}
                         </motion.button>

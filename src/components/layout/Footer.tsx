@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import AstronautSocialCard from "@/components/ui/AstronautSocialCard";
 import { personal } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 import { scrollToTarget } from "@/lib/motion";
 
 const LittlestTokyoModel = dynamic(
@@ -13,12 +14,14 @@ const LittlestTokyoModel = dynamic(
 );
 
 export default function Footer() {
+  const { t } = useLang();
+  const categoryLabels: Record<string, string> = { Index: t("Index", "Navigation"), Connect: t("Connect", "Me suivre"), Work: t("Work", "Travail") };
   const footerLinks = {
     Index: [
-      { label: "Home", href: "#home" },
-      { label: "About", href: "#about" },
-      { label: "Skills", href: "#skills" },
-      { label: "Projects", href: "#projects" },
+      { label: t("Home", "Accueil"), href: "#home" },
+      { label: t("About", "À propos"), href: "#about" },
+      { label: t("Skills", "Compétences"), href: "#skills" },
+      { label: t("Projects", "Projets"), href: "#projects" },
     ],
     Connect: [
       { label: "GitHub", href: personal.github, external: true },
@@ -26,7 +29,7 @@ export default function Footer() {
       { label: "Email", href: `mailto:${personal.email}`, external: true },
     ],
     Work: [
-      { label: "Experience", href: "#experience" },
+      { label: t("Experience", "Parcours"), href: "#experience" },
       { label: "Contact", href: "#contact" },
     ],
   };
@@ -179,9 +182,9 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-[#334155] text-sm leading-relaxed mb-6 font-normal">
-              Building intelligence.
+              {t("Building intelligence.", "Construire l'intelligence.")}
               <br />
-              Shaping tomorrow.
+              {t("Shaping tomorrow.", "Façonner demain.")}
             </p>
 
             {/* Astronaut Social Media Card */}
@@ -194,7 +197,7 @@ export default function Footer() {
               {Object.entries(footerLinks).map(([category, links]) => (
                 <div key={category}>
                   <h4 className="text-xs font-semibold text-[#0369a1] uppercase tracking-wider mb-4">
-                    {category}
+                    {categoryLabels[category] ?? category}
                   </h4>
                   <ul className="space-y-2.5">
                     {links.map((link) => (
@@ -243,10 +246,10 @@ export default function Footer() {
         {/* Divider with subtle cyan border */}
         <div className="border-t border-[rgba(56,189,248,0.25)] py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-[#475569] text-xs font-normal">
-            Crafted with curiosity. Engineered with intelligence🤍
+            {t("Crafted with curiosity. Engineered with intelligence🤍", "Conçu avec curiosité. Construit avec rigueur🤍")}
           </p>
           <p className="text-[#475569] text-xs font-normal">
-            Code » Learn » Innovate » Repeat © 2026
+            {t("Code » Learn » Innovate » Repeat © 2026", "Coder » Apprendre » Innover » Recommencer © 2026")}
           </p>
         </div>
 
@@ -267,7 +270,7 @@ export default function Footer() {
               paddingBottom: "0",
             }}
           >
-            A D I T Y A
+            A O U I D A
           </motion.div>
         </div>
       </div>

@@ -9,9 +9,13 @@ import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
 import { DURATION, EASE, scrollToTarget } from "@/lib/motion";
 import AiDecryptHeading from "@/components/ui/AiDecryptHeading";
 import AvatarTicker from "@/components/ui/AvatarTicker";
-import { personal } from "@/lib/data";
+import { personal as personalBase } from "@/lib/data";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 
 export default function Hero() {
+  const { t, lang } = useLang();
+  const { personal: localized } = useLocalizedData();
+  const personal = { ...personalBase, ...localized };
   const heroRef = useRef<HTMLDivElement>(null);
   const imageWrapRef = useRef<HTMLDivElement>(null);
   usePauseOffscreenAnimation(heroRef);
@@ -119,7 +123,7 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2da44e] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2da44e]"></span>
               </span>
-              <span>Available for Roles</span>
+              <span>{t("Available for Roles", "Disponible pour de nouvelles missions")}</span>
             </div>
           </div>
 
@@ -136,8 +140,9 @@ export default function Hero() {
             <span aria-hidden="true" className="block">
               <div className="overflow-hidden whitespace-nowrap">
                 <AiDecryptHeading
+                  key={`l1-${lang}`}
                   text={personal.heroLine1}
-                  accentWords={["code."]}
+                  accentWords={[t("data.", "données.")]}
                   autoDecrypt={false}
                   showCursor={false}
                   className="flex-nowrap whitespace-nowrap"
@@ -145,8 +150,9 @@ export default function Hero() {
               </div>
               <div className="overflow-hidden whitespace-nowrap">
                 <AiDecryptHeading
+                  key={`l2-${lang}`}
                   text={personal.heroLine2}
-                  accentWords={["AI."]}
+                  accentWords={[t("model.", "modèle.")]}
                   autoDecrypt={false}
                   showCursor={false}
                   className="flex-nowrap whitespace-nowrap"
@@ -196,11 +202,11 @@ export default function Hero() {
 
               {/* Button text */}
               <span className="font-medium text-base sm:text-[17px] tracking-[-0.01em]">
-                Explore My Work
+                {personal.ctaLabel}
               </span>
             </motion.button>
 
-            {/* Social Proof: Makro Avatar Infinite Ticker + Trusted by Solopreneurs caption */}
+            {/* Technology badge ticker */}
             <AvatarTicker />
           </div>
         </div>
@@ -228,7 +234,7 @@ export default function Hero() {
         onClick={scrollToAbout}
         className="hero-scroll-btn absolute bottom-4 left-6 sm:left-12 lg:left-16 hidden md:flex items-center gap-1.5 text-[#4d4f57] hover:text-[#242426] transition-colors border-0 bg-transparent cursor-pointer z-30"
       >
-        <span className="text-[10px] font-mono tracking-wider">SCROLL</span>
+        <span className="text-[10px] font-mono tracking-wider">{t("SCROLL", "DÉFILER")}</span>
         <motion.div
           animate={{ y: [0, 4, 0] }}
           transition={{ duration: 0.75 }}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { gsap, useGSAP, isReducedMotion } from "@/lib/gsap";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
 import { attachHeadingTilt } from "@/lib/useHeadingTilt";
+import { useLang } from "@/lib/i18n";
 import BotanicalLeafAccent from "@/components/ui/BotanicalLeafAccent";
 import AbstergoLoader from "@/components/ui/AbstergoLoader";
 
@@ -83,6 +84,7 @@ function SkillCapsule({ item }: { item: SkillItem }) {
 }
 
 export default function Skills() {
+  const { t } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const row1Ref = useRef<HTMLDivElement>(null);
@@ -225,11 +227,11 @@ export default function Skills() {
               />
             </div>
             <h2
-              aria-label="Skills"
+              aria-label={t("Skills", "Compétences")}
               className="skills-hero-heading font-dm-serif text-6xl sm:text-8xl md:text-9xl lg:text-[108px] text-[#26352A] tracking-[-0.02em] leading-none select-none cursor-default"
             >
               <span className="inline-flex overflow-hidden py-2 px-3">
-                {"Skills".split("").map((ch, idx) => (
+                {t("Skills", "Compétences").split("").map((ch, idx) => (
                   <span
                     key={idx}
                     className="skills-letter-char inline-block will-change-transform italic font-normal text-[#5A6E52] drop-shadow-[0_2px_15px_rgba(90,110,82,0.25)]"
@@ -244,9 +246,9 @@ export default function Skills() {
           {/* Muted Sage Accent Underline Bar with Smooth Center Expansion */}
           <div className="skills-underline-bar w-16 sm:w-24 h-1 sm:h-1.5 bg-[#87977A] mt-3 md:mt-4 rounded-full origin-center" />
 
-          {/* Purani Tagline (Original Neural Models, Computer Vision & Tensor Ops Subtitle) */}
+          {/* Tagline */}
           <p className="skills-subtitle text-[#737D70] max-w-xl text-center text-xs sm:text-sm font-mono tracking-wider uppercase leading-relaxed mt-4">
-            Neural Models, Computer Vision, Deep Learning & Tensor Ops
+            {t("Machine Learning, NLP, LLMs & RAG · Python, SQL & MLOps", "Machine learning, NLP, LLM et RAG · Python, SQL et MLOps")}
           </p>
         </div>
 

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { gsap, useGSAP, isReducedMotion } from "@/lib/gsap";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
 import { observeNearViewport } from "@/lib/observeNearViewport";
+import { useLang } from "@/lib/i18n";
 import { personal } from "@/lib/data";
 import { Star, GitFork, ExternalLink, Copy, Check, Clock } from "lucide-react";
 import { GithubIcon } from "@/components/ui/GithubIcon";
@@ -128,6 +129,7 @@ function getRelativeTime(dateString: string): string {
 }
 
 export default function GitHubActivity() {
+  const { t } = useLang();
   const sectionRef = useRef<HTMLDivElement>(null);
   usePauseOffscreenAnimation(sectionRef);
   const [repos, setRepos] = useState<GitHubRepo[]>(defaultRepos);
@@ -392,11 +394,11 @@ export default function GitHubActivity() {
               <div className="gh-display-title overflow-hidden">
                 <h2
                   className="font-dm-serif text-5xl sm:text-7xl md:text-8xl text-[#172B3A] leading-[0.96] tracking-tight select-none"
-                  aria-label="GitHub Activity"
+                  aria-label={t("GitHub Activity", "Activité GitHub")}
                 >
                   <span className="gh-title-line-1 block">GitHub</span>
                   <span className="gh-title-line-2 block italic font-normal text-[#4A7D94] drop-shadow-[0_2px_15px_rgba(74,125,148,0.3)]">
-                    Activity
+                    {t("Activity", "Activité")}
                   </span>
                 </h2>
               </div>
@@ -428,10 +430,10 @@ export default function GitHubActivity() {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#83B9D0]"></span>
               </span>
               <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#172B3A] bg-[#EAF1F5] border border-[#DCE7ED] px-2.5 py-0.5 rounded-full shrink-0">
-                Live Activity
+                {t("Live Activity", "Activité récente")}
               </span>
               <span className="text-[#172B3A] font-medium truncate">
-                Pushed to{" "}
+                {t("Pushed to", "Envoi vers")}{" "}
                 <span className="font-semibold text-[#172B3A] underline decoration-[#83B9D0] underline-offset-2">
                   {latestCommit.repo}
                 </span>
@@ -472,7 +474,7 @@ export default function GitHubActivity() {
           <div className="mt-8 pt-6 border-t border-[#DCE7ED]">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-mono uppercase tracking-wider text-[#172B3A] font-bold">
-                Language Distribution
+                {t("Language Distribution", "Répartition des langages")}
               </span>
               <span className="text-xs text-[#2E4657] font-mono font-medium">
                 {stats.reposCount} Repositories Analyzed
@@ -519,21 +521,21 @@ export default function GitHubActivity() {
               {stats.reposCount}
               <span className="text-xl text-[#83B9D0]">+</span>
             </p>
-            <p className="text-[#2E4657] text-sm font-mono font-medium">Public Repositories</p>
+            <p className="text-[#2E4657] text-sm font-mono font-medium">{t("Public Repositories", "Dépôts publics")}</p>
           </div>
           <div className="gh-stat-card bg-white/95 backdrop-blur-md rounded-2xl border border-[#DCE7ED] p-6 text-center shadow-[0_4px_20px_rgba(131,185,208,0.08)] hover:border-[#83B9D0] hover:shadow-[0_8px_30px_rgba(131,185,208,0.18)] hover:-translate-y-0.5 transition-all duration-300">
             <p className="text-3xl sm:text-4xl font-black text-[#172B3A] mb-1 font-mono">
               {(stats.contributionsCount || 1080).toLocaleString()}
               <span className="text-xl text-[#83B9D0]">+</span>
             </p>
-            <p className="text-[#2E4657] text-sm font-mono font-medium">Contributions in Last Year</p>
+            <p className="text-[#2E4657] text-sm font-mono font-medium">{t("Contributions in Last Year", "Contributions sur un an")}</p>
           </div>
           <div className="gh-stat-card bg-white/95 backdrop-blur-md rounded-2xl border border-[#DCE7ED] p-6 text-center shadow-[0_4px_20px_rgba(131,185,208,0.08)] hover:border-[#83B9D0] hover:shadow-[0_8px_30px_rgba(131,185,208,0.18)] hover:-translate-y-0.5 transition-all duration-300">
             <p className="text-3xl sm:text-4xl font-black text-[#172B3A] mb-1 font-mono">
               {stats.starsCount}
               <span className="text-xl text-[#83B9D0]">+</span>
             </p>
-            <p className="text-[#2E4657] text-sm font-mono font-medium">Stars & Interactions</p>
+            <p className="text-[#2E4657] text-sm font-mono font-medium">{t("Stars & Interactions", "Étoiles et interactions")}</p>
           </div>
         </div>
 
