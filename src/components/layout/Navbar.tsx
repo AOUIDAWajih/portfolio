@@ -140,10 +140,10 @@ export default function Navbar() {
               </svg>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-sm tracking-tight text-[#242426] leading-none group-hover:text-black transition-colors">
+              <span className="font-bold text-sm whitespace-nowrap tracking-tight text-[#242426] leading-none group-hover:text-black transition-colors">
                 Wajih Aouida
               </span>
-              <span className="font-mono text-[10px] text-[#4d4f57] leading-none mt-1">
+              <span className="font-mono text-[10px] whitespace-nowrap text-[#4d4f57] leading-none mt-1">
                 {t("AI/ML Data Engineer", "Ingénieur Data IA/ML")}
               </span>
             </div>
@@ -159,7 +159,7 @@ export default function Navbar() {
                   e.preventDefault();
                   handleNavClick(link.href);
                 }}
-                className={`relative px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 select-none ${
+                className={`relative whitespace-nowrap px-3 lg:px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 select-none ${
                   activeSection === link.href.replace("#", "")
                     ? "text-[#242426]"
                     : "text-[#4d4f57] hover:text-[#26352A]"
@@ -183,7 +183,7 @@ export default function Navbar() {
               href="https://www.linkedin.com/in/wajihaouida-data/" target="_blank" rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#242426] rounded-full border border-[#24242220] hover:border-[#242426] bg-white/80 transition-all cursor-pointer shadow-2xs"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#242426] rounded-full border border-[#24242220] hover:border-[#242426] bg-white/80 transition-all cursor-pointer shadow-2xs"
               title={t("View my LinkedIn profile", "Voir mon profil LinkedIn")}
             >
               <FileDown size={13} className="text-[#4d4f57]" />
@@ -215,7 +215,7 @@ export default function Navbar() {
               onClick={() => handleNavClick("#contact")}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center justify-center px-4 py-2 bg-[#242426] text-white text-xs font-semibold rounded-full hover:bg-[#1b1b1d] transition-colors cursor-pointer border-0"
+              className="inline-flex whitespace-nowrap items-center justify-center px-4 py-2 bg-[#242426] text-white text-xs font-semibold rounded-full hover:bg-[#1b1b1d] transition-colors cursor-pointer border-0"
             >
               {t("Get in touch →", "Me contacter →")}
             </motion.button>

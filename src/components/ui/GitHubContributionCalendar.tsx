@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import { observeNearViewport } from "@/lib/observeNearViewport";
+import { useLang } from "@/lib/i18n";
 import initialData from "@/lib/github-contributions-cache.json";
 
 interface ContributionDay {
@@ -32,6 +33,7 @@ export default function GitHubContributionCalendar({
   username,
   onTotalChange,
 }: GitHubCalendarProps) {
+  const { t } = useLang();
   const [data, setData] = useState<ContributionDay[]>(
     (initialData as { contributions?: ContributionDay[] }).contributions || []
   );
@@ -261,17 +263,17 @@ export default function GitHubContributionCalendar({
             rel="noopener noreferrer"
             className="hover:text-[#83B9D0] text-[#8b949e] transition-colors"
           >
-            Learn how we count contributions
+            {t("Learn how we count contributions", "Comment sont comptées les contributions")}
           </a>
 
           <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#9ca3af]">
-            <span>Less</span>
+            <span>{t("Less", "Moins")}</span>
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#161b22] border border-[#30363d]" />
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#0e4429]" />
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#006d32]" />
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#26a641]" />
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#39d353]" />
-            <span>More</span>
+            <span>{t("More", "Plus")}</span>
           </div>
         </div>
       </div>

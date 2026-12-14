@@ -114,7 +114,7 @@ export default function DockingDashboard() {
       
       // Calculate hero Y to be parallel with the subtitle
       let heroPageCenterY: number;
-      if (heroSubtitle) {
+      if (heroSubtitle && window.innerWidth >= 1280) {
         const subRect = heroSubtitle.getBoundingClientRect();
         // The user requested: DevPass parallel to "Final-year CS student..." subtitle
         heroPageCenterY = subRect.top + scrollY + passHeight / 2 - 12;
