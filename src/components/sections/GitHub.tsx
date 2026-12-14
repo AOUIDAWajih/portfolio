@@ -195,7 +195,7 @@ export default function GitHubActivity() {
           );
           const mappedRepos: GitHubRepo[] = repoList.slice(0, 4).map((r) => ({
             name: r.name,
-            description: r.description || "Open source software project",
+            description: r.description || "—",
             stars: r.stargazers_count || 0,
             forks: r.forks_count || 0,
             language: r.language || "TypeScript",
@@ -477,7 +477,7 @@ export default function GitHubActivity() {
                 {t("Language Distribution", "Répartition des langages")}
               </span>
               <span className="text-xs text-[#2E4657] font-mono font-medium">
-                {stats.reposCount} Repositories Analyzed
+                {stats.reposCount} {t("Repositories Analyzed", "dépôts analysés")}
               </span>
             </div>
 

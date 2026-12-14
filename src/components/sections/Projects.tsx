@@ -615,7 +615,7 @@ export default function Projects() {
                           aria-label={`${project.title} cover`}
                         >
                           <div className={`absolute inset-0 ${project.innerGlow}`} />
-                          <span className="relative px-6 text-center font-headline text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.9] tracking-tight text-white/10 select-none">
+                          <span className="relative px-6 text-center font-headline text-4xl sm:text-6xl lg:text-7xl xl:text-8xl uppercase leading-[0.9] tracking-tight text-white/10 select-none">
                             {project.watermarkText}
                           </span>
                           <span
