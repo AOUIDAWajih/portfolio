@@ -525,7 +525,7 @@ export default function GitHubActivity() {
           </div>
           <div className="gh-stat-card bg-white/95 backdrop-blur-md rounded-2xl border border-[#DCE7ED] p-6 text-center shadow-[0_4px_20px_rgba(131,185,208,0.08)] hover:border-[#83B9D0] hover:shadow-[0_8px_30px_rgba(131,185,208,0.18)] hover:-translate-y-0.5 transition-all duration-300">
             <p className="text-3xl sm:text-4xl font-black text-[#172B3A] mb-1 font-mono">
-              {(stats.contributionsCount || 1080).toLocaleString()}
+              {stats.contributionsCount.toLocaleString("en-US")}
               <span className="text-xl text-[#83B9D0]">+</span>
             </p>
             <p className="text-[#2E4657] text-sm font-mono font-medium">{t("Contributions in Last Year", "Contributions sur un an")}</p>

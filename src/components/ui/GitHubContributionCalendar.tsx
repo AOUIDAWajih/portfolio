@@ -147,7 +147,7 @@ export default function GitHubContributionCalendar({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="font-bold text-[#172B3A] text-base sm:text-lg tracking-tight">
-            {totalCount.toLocaleString()} contributions in the last year
+            {totalCount.toLocaleString("en-US")} {t("contributions in the last year", "contributions sur la dernière année")}
           </h3>
           <p className="text-[#3D5466] text-xs font-mono mt-0.5">
             Verified public activity from github.com/{username}
