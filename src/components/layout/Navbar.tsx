@@ -150,7 +150,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -178,12 +178,12 @@ export default function Navbar() {
           </nav>
 
           {/* CTA & Resume */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2.5">
             <motion.a
               href="https://www.linkedin.com/in/wajihaouida-data/" target="_blank" rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#242426] rounded-full border border-[#24242220] hover:border-[#242426] bg-white/80 transition-all cursor-pointer shadow-2xs"
+              className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#242426] rounded-full border border-[#24242220] hover:border-[#242426] bg-white/80 transition-all cursor-pointer shadow-2xs"
               title={t("View my LinkedIn profile", "Voir mon profil LinkedIn")}
             >
               <FileDown size={13} className="text-[#4d4f57]" />
@@ -215,7 +215,7 @@ export default function Navbar() {
               onClick={() => handleNavClick("#contact")}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex whitespace-nowrap items-center justify-center px-4 py-2 bg-[#242426] text-white text-xs font-semibold rounded-full hover:bg-[#1b1b1d] transition-colors cursor-pointer border-0"
+              className="hidden xl:inline-flex whitespace-nowrap items-center justify-center px-4 py-2 bg-[#242426] text-white text-xs font-semibold rounded-full hover:bg-[#1b1b1d] transition-colors cursor-pointer border-0"
             >
               {t("Get in touch →", "Me contacter →")}
             </motion.button>
@@ -225,7 +225,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-xl text-[#242426] border-0 bg-transparent cursor-pointer hover:bg-[#24242210] transition-colors"
+            className="lg:hidden p-2 rounded-xl text-[#242426] border-0 bg-transparent cursor-pointer hover:bg-[#24242210] transition-colors"
             aria-label={t("Toggle menu", "Ouvrir le menu")}
             aria-expanded={mobileOpen}
           >
