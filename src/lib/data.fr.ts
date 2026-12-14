@@ -3,8 +3,8 @@
 export const personalFr = {
   role: "Data Scientist et ingénieur IA",
   badge: "DATA SCIENTIST · INGÉNIEUR IA · ML · NLP · RAG",
-  heroLine1: "Connais tes données.",
-  heroLine2: "Livre le modèle.",
+  heroLine1: "Tes données.",
+  heroLine2: "Mon modèle.",
   subtitle:
     "Diplômé d'un master en mathématiques et informatique appliquées (MIASHS). Je conçois des modèles de machine learning, des applications LLM et RAG, et les pipelines de données qui les mettent en production, avec Python, SQL, PyTorch et FastAPI.",
   ctaLabel: "Découvrir mon travail",
