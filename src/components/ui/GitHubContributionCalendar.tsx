@@ -60,17 +60,21 @@ export default function GitHubContributionCalendar({
       if (hasFetched) return;
       hasFetched = true;
 
-      fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, {
+      fetch(`https://github-contributions-api.jogruber.de/v4/${username}`, {
         signal: controller.signal,
       })
         .then((res) => (res.ok ? res.json() : null))
         .then((json) => {
           if (json?.contributions && Array.isArray(json.contributions)) {
-            setData(json.contributions);
-          }
-          if (typeof json?.total?.lastYear === "number") {
-            setTotalCount(json.total.lastYear);
-            onTotalChange?.(json.total.lastYear);
+            const today = new Date().toISOString().slice(0, 10);
+            const lastYear = (json.contributions as ContributionDay[])
+              .filter((d) => d.date <= today)
+              .sort((a, b) => (a.date < b.date ? -1 : 1))
+              .slice(-365);
+            const total = lastYear.reduce((sum, d) => sum + d.count, 0);
+            if (lastYear.length) setData(lastYear);
+            setTotalCount(total);
+            onTotalChange?.(total);
           }
         })
         .catch(() => {});
