@@ -1,0 +1,26 @@
+# Wajih Aouida
+
+> Portfolio of Wajih Aouida, data scientist and AI engineer based in Paris, France.
+
+## Summary
+
+- **Role**: Data Scientist and AI Engineer (machine learning, NLP, LLMs, RAG, time series).
+- **Location**: Paris, France.
+- **Education**: Master MIASHS, Université Lumière Lyon 2 (2023-2025); Licence MIASHS, Université de Caen Normandie (2020-2023).
+- **Experience**: CTO and co-founder of Safe Predictive Innovation (predictive maintenance, 2025-2026); data scientist and research intern at UFR ASSP, Lyon (2025); data scientist and AI engineer intern at INS-Solutions, Paris (2024).
+- **Languages**: French (C2), English (C2).
+
+## Projects
+
+- Kachet: https://kachet-web.vercel.app/vitrine/index.html (digital stamp loyalty card for local shops).
+- MenuView: https://plat3d.vercel.app/demo/ (3D augmented reality restaurant menu).
+- Nexora: https://mon-commerce-sigma.vercel.app/ (digital solutions brand).
+- Kaggle Medical Summarization: https://github.com/AOUIDAWajih/kaggle-medical-summarization (1st place, LLM summarization of medical articles, ROUGE).
+- Agentic AI RAG: https://github.com/AOUIDAWajih/agentic-ai-rag (five-agent system with RAG, Streamlit, ChromaDB).
+- Emotion Detection CNN: https://github.com/AOUIDAWajih/emotion-detection-cnn (CNN from scratch, FER-2013).
+- Mistral-7B QLoRA: https://github.com/AOUIDAWajih/mistral-qlora-finetuning (PEFT fine-tuning).
+
+## Links
+
+- GitHub: https://github.com/AOUIDAWajih
+- LinkedIn: https://www.linkedin.com/in/wajihaouida-data/
