@@ -1,6 +1,5 @@
 "use client";
 
-import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
@@ -189,7 +188,7 @@ export default function About() {
                   <div className="about-image group relative w-[92%] max-w-[320px] sm:max-w-[360px] lg:max-w-[400px]">
                     {/* Interactive 3D Zoom Forward & Rich Silhouette Shadow */}
                     <div className="relative w-full transition-all duration-500 ease-out origin-bottom cursor-pointer group-hover:scale-[1.03] group-hover:-translate-y-1 drop-shadow-[0_16px_28px_rgba(45,12,10,0.32)] sm:drop-shadow-[0_24px_38px_rgba(35,8,6,0.38)] group-hover:drop-shadow-[0_24px_36px_rgba(35,8,6,0.45)]">
-                      <PhotoPlaceholder className="aspect-[682/1024] w-full" />
+                      <img src="/portrait-about.webp" alt="Wajih Aouida" className="aspect-[682/1024] w-full object-contain object-bottom" draggable={false} />
                       {/* Transparent Anti-Theft Shield: Blocks right-click, inspect-element image save, and drag-and-drop */}
                       <div
                         className="absolute inset-0 z-20 pointer-events-auto select-none"
