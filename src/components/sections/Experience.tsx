@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { gsap, useGSAP, isReducedMotion } from "@/lib/gsap";
 import { useLang, useLocalizedData } from "@/lib/i18n";
 import { ExperienceItem } from "@/types/portfolio";
+import { certifications } from "@/lib/data";
 import { Briefcase, Trophy, GraduationCap } from "lucide-react";
 import PokeballLoader from "@/components/ui/PokeballLoader";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
@@ -1075,6 +1076,41 @@ export default function Experience() {
               CHRONICLE 2022 — 2026
             </span>
           </div>
+        </div>
+      </div>
+      <div className="relative z-10 mx-auto mt-24 max-w-5xl px-6">
+        <h3 className="mb-8 text-center font-headline text-3xl uppercase tracking-tight text-[#493B38] sm:text-4xl">
+          {t("Certifications", "Certifications")}
+        </h3>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {certifications.map((c) => {
+            const Tag = c.credentialUrl ? "a" : "div";
+            return (
+              <Tag
+                key={c.name}
+                {...(c.credentialUrl ? { href: c.credentialUrl, target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="group flex items-center gap-4 rounded-2xl border border-[#F0DDD5] bg-white/80 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold text-white"
+                  style={{ backgroundColor: c.color }}
+                >
+                  {c.icon === "ibm" ? "IBM" : "365"}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-snug text-[#26352A]">{c.name}</span>
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[#26352A]/60">
+                    {c.issuer} · {c.year}
+                  </span>
+                  {c.credentialUrl && (
+                    <span className="block text-xs text-[#D99580] group-hover:underline">
+                      {t("Verify credential ↗", "Vérifier le certificat ↗")}
+                    </span>
+                  )}
+                </span>
+              </Tag>
+            );
+          })}
         </div>
       </div>
     </section>
