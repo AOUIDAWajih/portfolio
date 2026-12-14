@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { navLinks } from "@/lib/data";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 import { scrollToTarget } from "@/lib/motion";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { Menu, X, FileDown } from "lucide-react";
@@ -21,6 +21,8 @@ const SECTION_TO_NAV_MAP: Record<string, string> = {
 };
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLang();
+  const { navLinks } = useLocalizedData();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const observedSection = useActiveSection();
@@ -142,7 +144,7 @@ export default function Navbar() {
                 Wajih Aouida
               </span>
               <span className="font-mono text-[10px] text-[#4d4f57] leading-none mt-1">
-                Data Scientist
+                {t("AI/ML Data Engineer", "Ingénieur Data IA/ML")}
               </span>
             </div>
           </Link>
@@ -182,11 +184,31 @@ export default function Navbar() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#242426] rounded-full border border-[#24242220] hover:border-[#242426] bg-white/80 transition-all cursor-pointer shadow-2xs"
-              title="View my LinkedIn profile"
+              title={t("View my LinkedIn profile", "Voir mon profil LinkedIn")}
             >
               <FileDown size={13} className="text-[#4d4f57]" />
               <span>LinkedIn</span>
             </motion.a>
+
+            <div
+              className="inline-flex items-center rounded-full border border-[#24242220] bg-white/80 p-0.5 text-[11px] font-semibold"
+              role="group"
+              aria-label="Language"
+            >
+              {(["en", "fr"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`rounded-full px-2.5 py-1 uppercase transition-colors cursor-pointer border-0 ${
+                    lang === l ? "bg-[#242426] text-white" : "bg-transparent text-[#4d4f57] hover:text-[#242426]"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
 
             <motion.button
               type="button"
@@ -195,7 +217,7 @@ export default function Navbar() {
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center justify-center px-4 py-2 bg-[#242426] text-white text-xs font-semibold rounded-full hover:bg-[#1b1b1d] transition-colors cursor-pointer border-0"
             >
-              Get in touch →
+              {t("Get in touch →", "Me contacter →")}
             </motion.button>
           </div>
 
@@ -204,7 +226,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden p-2 rounded-xl text-[#242426] border-0 bg-transparent cursor-pointer hover:bg-[#24242210] transition-colors"
-            aria-label="Toggle menu"
+            aria-label={t("Toggle menu", "Ouvrir le menu")}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -240,6 +262,21 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <div className="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-[#24242210]">
+                {(["en", "fr"] as const).map((l) => (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => setLang(l)}
+                    aria-pressed={lang === l}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase cursor-pointer border ${
+                      lang === l ? "bg-[#242426] text-white border-[#242426]" : "bg-white text-[#4d4f57] border-[#24242220]"
+                    }`}
+                  >
+                    {l === "en" ? "English" : "Français"}
+                  </button>
+                ))}
+              </div>
               <div className="flex gap-2 mt-3 pt-3 border-t border-[#24242210]">
                 <a
                   href="https://www.linkedin.com/in/wajihaouida-data/" target="_blank" rel="noopener noreferrer"
@@ -253,7 +290,7 @@ export default function Navbar() {
                   onClick={() => handleNavClick("#contact")}
                   className="flex-[2] py-3 bg-[#242426] text-white text-xs font-semibold rounded-xl text-center border-0 cursor-pointer"
                 >
-                  Get in touch →
+                  {t("Get in touch →", "Me contacter →")}
                 </button>
               </div>
             </nav>

@@ -4,6 +4,7 @@ import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "@/lib/gsap";
+import { useLang } from "@/lib/i18n";
 import "./about-reveal.css";
 
 export default function About() {
@@ -11,11 +12,12 @@ export default function About() {
   const maskRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
+  const { t } = useLang();
   const expertise = [
-    "Machine Learning & Time-Series Forecasting (XGBoost, LSTM)",
-    "NLP, LLMs & RAG Systems (LangChain, Hugging Face)",
-    "Data Pipelines & APIs (Python, SQL, FastAPI, PostgreSQL)",
-    "MLOps & Deployment (Docker, GitLab CI/CD, GCP)",
+    t("Machine Learning & Time-Series Forecasting (XGBoost, LSTM)", "Machine learning et prévision de séries temporelles (XGBoost, LSTM)"),
+    t("NLP, LLMs & RAG Systems (LangChain, Hugging Face)", "NLP, LLM et systèmes RAG (LangChain, Hugging Face)"),
+    t("Data Pipelines & APIs (Python, SQL, FastAPI, PostgreSQL)", "Pipelines de données et API (Python, SQL, FastAPI, PostgreSQL)"),
+    t("MLOps & Deployment (Docker, GitLab CI/CD, GCP)", "MLOps et déploiement (Docker, GitLab CI/CD, GCP)"),
   ];
 
   useEffect(() => {
@@ -178,8 +180,8 @@ export default function About() {
               {/* LEFT SIDE - PORTRAIT */}
               <div className="relative flex min-h-[480px] sm:min-h-[540px] lg:min-h-[640px] xl:min-h-[680px] items-end justify-center lg:justify-start lg:pl-4 xl:pl-6 overflow-hidden">
                 <h2 className="about-heading pointer-events-none absolute left-[4%] sm:left-[5%] top-[2%] sm:top-[3%] z-0 font-headline text-[clamp(75px,9.5vw,140px)] uppercase leading-[0.95] sm:leading-[0.98] tracking-tight text-[#a9231e]">
-                  <span className="about-heading-top block">ABOUT</span>
-                  <span className="about-heading-sub block">ME</span>
+                  <span className="about-heading-top block">{t("ABOUT", "À PROPOS")}</span>
+                  <span className="about-heading-sub block">{t("ME", "DE MOI")}</span>
                 </h2>
 
                 {/* Wrapper shifting photo left & down to shirt's bottom button */}
@@ -219,16 +221,16 @@ export default function About() {
 
                 {/* DESCRIPTION */}
                 <p className="mt-5 sm:mt-6 max-w-xl text-sm sm:text-base leading-[1.75] text-[#3A4B3D]">
-                  I am a data scientist and AI engineer based in Paris, with a Master
-                  in MIASHS. I build machine learning models, LLM and RAG applications
-                  and the data pipelines that carry them to production, from predictive
-                  maintenance on sensor data to a Kaggle-winning medical summarizer.
+                  {t(
+                    "I am a data scientist and AI engineer based in Paris, with a Master in MIASHS. I build machine learning models, LLM and RAG applications and the data pipelines that carry them to production, from predictive maintenance on sensor data to a Kaggle-winning medical summarizer.",
+                    "Je suis data scientist et ingénieur IA, basé à Paris, titulaire d'un master MIASHS. Je conçois des modèles de machine learning, des applications LLM et RAG et les pipelines de données qui les mènent en production, de la maintenance prédictive sur données capteurs à un résumeur médical classé 1er sur Kaggle.",
+                  )}
                 </p>
 
                 {/* EXPERTISE */}
                 <div className="mt-6 sm:mt-8">
                   <h3 className="mb-3 sm:mb-4 text-lg sm:text-xl font-extrabold text-[#26352A]">
-                    Core Expertise
+                    {t("Core Expertise", "Domaines d'expertise")}
                   </h3>
 
                   <ul className="space-y-3">

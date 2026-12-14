@@ -3,7 +3,7 @@
 import React, { useRef, useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { gsap, useGSAP, isReducedMotion } from "@/lib/gsap";
-import { experience } from "@/lib/data";
+import { useLang, useLocalizedData } from "@/lib/i18n";
 import { ExperienceItem } from "@/types/portfolio";
 import { Briefcase, Trophy, GraduationCap } from "lucide-react";
 import PokeballLoader from "@/components/ui/PokeballLoader";
@@ -350,10 +350,11 @@ function TitaniumMilestoneCard({
     }
   };
 
+  const { t } = useLang();
   const statusTags: Record<string, string> = {
-    work: index === 0 ? "LIVE DEPLOYMENT" : "CLIENT SOLUTIONS",
-    achievement: "PODIUM FINISH",
-    education: "CORE SPECIALIZATION",
+    work: index === 0 ? t("CO-FOUNDER", "COFONDATEUR") : t("INTERNSHIP", "STAGE"),
+    achievement: t("1ST PLACE", "1RE PLACE"),
+    education: t("DEGREE", "DIPLÔME"),
   };
 
   const indexStr = `0${index + 1}`;
@@ -752,6 +753,8 @@ function BotanicalVineSpine() {
 }
 
 export default function Experience() {
+  const { t, lang } = useLang();
+  const { experience } = useLocalizedData();
   const sectionRef = useRef<HTMLDivElement>(null);
   usePauseOffscreenAnimation(sectionRef);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -962,22 +965,24 @@ export default function Experience() {
 
             {/* Title with Luxury Editorial Typography */}
             <h2
-              aria-label="Where I've Evolved."
+              aria-label={t("Where I've Evolved.", "Mon parcours.")}
               className="exp-heading font-dm-serif text-5xl sm:text-7xl md:text-8xl text-[#493B38] leading-[0.96] tracking-tight select-none"
             >
               <span className="inline-flex gap-x-4 overflow-hidden">
-                <span className="exp-heading-word inline-block">Where</span>
-                <span className="exp-heading-word inline-block">I&apos;ve</span>
+                <span className="exp-heading-word inline-block">{t("Where", "Mon")}</span>
+                {lang === "en" && <span className="exp-heading-word inline-block">I&apos;ve</span>}
               </span>
               <br />
               <span className="exp-heading-accent inline-block italic font-normal text-[#D99580] drop-shadow-[0_2px_15px_rgba(217,149,128,0.3)]">
-                Evolved
+                {t("Evolved", "parcours")}
               </span>
             </h2>
 
             <p className="mt-4 text-[#88756F] text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-              A curated chronicle of engineering milestones, from production deep learning
-              systems and high-scale full-stack applications to national podium finishes.
+              {t(
+                "A curated chronicle of my milestones, from predictive maintenance and data pipelines in production to NLP research and a first place on Kaggle.",
+                "Mes étapes clés, de la maintenance prédictive et des pipelines de données en production à la recherche en NLP et une 1re place sur Kaggle.",
+              )}
             </p>
           </div>
 

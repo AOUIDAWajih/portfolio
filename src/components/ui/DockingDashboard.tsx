@@ -13,8 +13,10 @@ import {
   ChevronDown,
 } from "lucide-react";
 import DevPassCard from "@/components/ui/DevPassCard";
+import { useLang } from "@/lib/i18n";
 
 export default function DockingDashboard() {
+  const { t } = useLang();
   const containerRef = useRef<HTMLDivElement>(null);
   const dashboardBoardRef = useRef<HTMLDivElement>(null);
   const devPassRef = useRef<HTMLDivElement>(null);
@@ -415,11 +417,11 @@ export default function DockingDashboard() {
                   transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="text-xl sm:text-2xl font-black text-white tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
                 >
-                  Beyond the Code
+                  {t("Beyond the Code", "Au-delà du code")}
                 </motion.h3>
                 <p className="text-xs text-white/90 flex items-center gap-1.5 mt-0.5 font-mono tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                   <span className="w-2 h-2 rounded-full bg-[#40c463] animate-pulse" />
-                  NO LIMITS. JUST LOGIC.
+                  {t("NO LIMITS. JUST LOGIC.", "SANS LIMITES. JUSTE DE LA LOGIQUE.")}
                 </p>
               </div>
 
@@ -428,7 +430,7 @@ export default function DockingDashboard() {
                   type="button"
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/40 hover:bg-black/60 border border-white/20 text-white text-xs font-medium backdrop-blur-md transition-colors shadow-lg"
                 >
-                  Next 30 days
+                  {t("Next 30 days", "30 prochains jours")}
                   <ChevronDown className="w-3.5 h-3.5 opacity-80" />
                 </button>
                 <button

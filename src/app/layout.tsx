@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono, Instrument_Serif, DM_Serif_Display, Anton, Caveat, Cinzel_Decorative } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
+import { LangProvider } from "@/lib/i18n";
 import DynamicFavicon from "@/components/ui/DynamicFavicon";
 import CommandPalette from "@/components/ui/CommandPalette";
 import ImageProtection from "@/components/ui/ImageProtection";
@@ -172,31 +172,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} ${dmSerif.variable} ${anton.variable} ${caveat.variable} ${cinzelDecorative.variable}`}>
       <body className={`${geist.className} noise-bg`}>
-        {/* Google Tag Manager / Analytics */}
-        <Script
-          id="google-tag-init"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-            `,
-          }}
-        />
-        <Script
-          id="google-tag-manager"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-WD3K4TFN"
-          strategy="afterInteractive"
-        />
         <MotionConfig reducedMotion="user">
             <SmoothScroll />
             <JsonLd />
             <DynamicFavicon />
             <CommandPalette />
             <ImageProtection />
-            {children}
+            <LangProvider>{children}</LangProvider>
         </MotionConfig>
       </body>
     </html>
