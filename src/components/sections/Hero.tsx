@@ -1,6 +1,5 @@
 "use client";
 
-import PhotoPlaceholder from "@/components/ui/PhotoPlaceholder";
 import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
@@ -217,7 +216,7 @@ export default function Hero() {
           className="w-full lg:absolute lg:right-0 lg:bottom-0 lg:w-[48%] xl:w-[50%] flex justify-center lg:justify-end items-end select-none pointer-events-none z-10 translate-y-8 sm:translate-y-10 lg:translate-y-12"
         >
           <div className="relative w-[300px] sm:w-[380px] md:w-[440px] lg:w-[480px] xl:w-[530px] 2xl:w-[580px] aspect-[1700/2048] flex items-end">
-            <PhotoPlaceholder className="h-full w-full" />
+            <img src="/portrait-hero.webp" alt="Wajih Aouida" className="h-full w-full object-contain object-bottom drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]" draggable={false} />
           </div>
         </div>
       </div>
