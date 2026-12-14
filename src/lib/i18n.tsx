@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 
 export type Lang = "en" | "fr";
 
@@ -19,34 +19,45 @@ const LangContext = createContext<LangContextValue>({
   t: (en) => en,
 });
 
-export function LangProvider({ children }: { children: React.ReactNode }) {
-  // Rendu serveur toujours en anglais ; la langue réelle est lue au montage (évite les écarts d'hydratation).
-  const [lang, setLangState] = useState<Lang>("en");
+// Petit store externe : useSyncExternalStore utilise l'anglais pendant l'hydratation puis la vraie langue,
+// ce qui évite les écarts entre le HTML du serveur et celui du navigateur.
+const listeners = new Set<() => void>();
+let override: Lang | null = null;
 
-  useEffect(() => {
-    let initial: Lang = "en";
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "fr" || saved === "en") initial = saved;
-      else if (navigator.language?.toLowerCase().startsWith("fr")) initial = "fr";
-    } catch {
-      /* stockage indisponible : on garde l'anglais */
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLangState(initial);
-  }, []);
+function readLang(): Lang {
+  if (override) return override;
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "fr" || saved === "en") return saved;
+    if (navigator.language?.toLowerCase().startsWith("fr")) return "fr";
+  } catch {
+    /* stockage indisponible : anglais */
+  }
+  return "en";
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+
+export function LangProvider({ children }: { children: React.ReactNode }) {
+  const lang = useSyncExternalStore<Lang>(subscribe, readLang, () => "en");
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    override = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* ignore */
     }
+    listeners.forEach((l) => l());
   }, []);
 
   const value = useMemo<LangContextValue>(
