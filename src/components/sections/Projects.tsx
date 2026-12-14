@@ -131,6 +131,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     tag: "NLP · LLM · Summarization",
     categoryBadge: "KAGGLE · 1ST PLACE",
     title: "Kaggle Medical Summarization",
+    mockupImage: "/project-kaggle.webp",
     subtitle: "1st Place — Scientific Article Summarization",
     description:
       "An LLM-based system that summarizes medical publications, randomized controlled trials and observational studies, from long and complex texts. Careful text preprocessing, supervised training, and evaluation with ROUGE-1, ROUGE-2 and ROUGE-L.",
@@ -158,6 +159,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     tag: "RAG · Multi-Agent Systems",
     categoryBadge: "AGENTIC AI",
     title: "Agentic AI RAG",
+    mockupImage: "/project-rag.webp",
     subtitle: "Multi-Agent Business Analyst",
     description:
       "A Streamlit application orchestrating five autonomous agents, ETL, analysis, RAG, forecasting and recommendation, to answer business questions from uploaded sales data, including open-ended \"why\" and strategy questions.",
@@ -185,6 +187,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     tag: "Computer Vision · Deep Learning",
     categoryBadge: "DEEP LEARNING",
     title: "Emotion Detection CNN",
+    mockupImage: "/project-cnn.webp",
     subtitle: "Facial Emotion Recognition, Built From Scratch",
     description:
       "A convolutional neural network designed and trained from scratch, with no pre-trained model, to recognize 7 emotions on FER-2013 faces. Haar Cascade face detection with OpenCV and a Streamlit demo app.",
@@ -212,6 +215,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     tag: "LLM · Fine-Tuning",
     categoryBadge: "GENERATIVE AI",
     title: "Mistral-7B QLoRA",
+    mockupImage: "/project-mistral.webp",
     subtitle: "Parameter-Efficient LLM Fine-Tuning",
     description:
       "Fine-tuning of Mistral-7B-Instruct with 4-bit quantization (QLoRA) and PEFT on a Python code instruction dataset, using TRL's SFTTrainer and bitsandbytes. Designed to run on a single GPU (Colab, Kaggle).",
