@@ -76,8 +76,18 @@ export default function Contact() {
     });
 
     if (!validation.valid) {
+      const FR_ERRORS: Record<string, string> = {
+        "Name is required.": "Le nom est obligatoire.",
+        "Email is required.": "L'e-mail est obligatoire.",
+        "Please enter a valid email address.": "Merci de saisir une adresse e-mail valide.",
+        "Message is required.": "Le message est obligatoire.",
+        "Name must be 100 characters or fewer.": "Le nom ne doit pas dépasser 100 caractères.",
+        "Email must be 120 characters or fewer.": "L'e-mail ne doit pas dépasser 120 caractères.",
+        "Message must be 2000 characters or fewer.": "Le message ne doit pas dépasser 2000 caractères.",
+        "Please check your inputs.": "Merci de vérifier les champs.",
+      };
       const firstError = Object.values(validation.errors)[0] || "Please check your inputs.";
-      setErrorMessage(firstError);
+      setErrorMessage(t(firstError, FR_ERRORS[firstError] ?? firstError));
       return;
     }
 
