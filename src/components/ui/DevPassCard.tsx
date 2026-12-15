@@ -2,6 +2,7 @@
 
 import React, { forwardRef, useState } from "react";
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 import "./devpass.css";
 
 interface DevPassCardProps {
@@ -12,6 +13,7 @@ interface DevPassCardProps {
 export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
   ({ className = "", style }, ref) => {
     const [isFlipped, setIsFlipped] = useState(false);
+    const { t } = useLang();
 
     const toggleFlip = (e: React.MouseEvent) => {
       // Allow clicking links without flipping
@@ -27,7 +29,7 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
         onClick={toggleFlip}
         role="button"
         tabIndex={0}
-        aria-label={isFlipped ? "Flip to pass front" : "Flip to developer credentials back"}
+        aria-label={isFlipped ? t("Flip to pass front", "Retourner vers le recto") : t("Flip to developer credentials back", "Retourner vers le verso")}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -64,17 +66,17 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
                       </svg>
                       W A J I H
                     </div>
-                    <div className="t-type">Dev Pass</div>
+                    <div className="t-type">{t("Dev Pass", "Pass Dev")}</div>
                   </div>
 
                   <div className="t-title">
                     Hello<br />World &apos;26
                   </div>
-                  <div className="t-subtitle">Data & AI Pass</div>
+                  <div className="t-subtitle">{t("Data & AI Pass", "Pass Data & IA")}</div>
 
                   <div className="t-details">
                     <div className="t-detail-item">
-                      <span className="t-label">Name</span>
+                      <span className="t-label">{t("Name", "Nom")}</span>
                       <span className="t-value">Wajih Aouida</span>
                     </div>
                     <div className="t-detail-item">
@@ -82,11 +84,11 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
                       <span className="t-value">2026</span>
                     </div>
                     <div className="t-detail-item">
-                      <span className="t-label">Venue</span>
+                      <span className="t-label">{t("Venue", "Lieu")}</span>
                       <span className="t-value">Paris, France</span>
                     </div>
                     <div className="t-detail-item">
-                      <span className="t-label">Gateway</span>
+                      <span className="t-label">{t("Gateway", "Porte")}</span>
                       <span className="t-value">Sector OG</span>
                     </div>
                   </div>
@@ -114,7 +116,7 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
                   <div className="t-barcode-id">WA-26-PARIS-DEV</div>
                 </div>
                 <div className="t-admit">
-                  <div className="t-admit-text">Seat</div>
+                  <div className="t-admit-text">{t("Seat", "Place")}</div>
                   <div className="t-admit-num">W</div>
                 </div>
               </div>
@@ -156,24 +158,24 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
                   {/* Developer System Specs */}
                   <div className="t-back-specs">
                     <div className="t-spec-row">
-                      <span className="t-spec-key">PRIMARY ROLE</span>
-                      <span className="t-spec-val text-[#d9ff5c]">Data Scientist & AI Eng.</span>
+                      <span className="t-spec-key">{t("PRIMARY ROLE", "RÔLE PRINCIPAL")}</span>
+                      <span className="t-spec-val text-[#d9ff5c]">{t("Data Scientist & AI Eng.", "Data scientist & ing. IA")}</span>
                     </div>
                     <div className="t-spec-row">
-                      <span className="t-spec-key">CODENAME</span>
+                      <span className="t-spec-key">{t("CODENAME", "NOM DE CODE")}</span>
                       <span className="t-spec-val">Wajih // WA-26</span>
                     </div>
                     <div className="t-spec-row">
-                      <span className="t-spec-key">CORE TOOLCHAIN</span>
+                      <span className="t-spec-key">{t("CORE TOOLCHAIN", "OUTILS")}</span>
                       <span className="t-spec-val">PyTorch · LangChain · FastAPI</span>
                     </div>
                     <div className="t-spec-row">
-                      <span className="t-spec-key">DOMAIN</span>
+                      <span className="t-spec-key">{t("DOMAIN", "DOMAINE")}</span>
                       <span className="t-spec-val">NLP · LLM · RAG Agents</span>
                     </div>
                     <div className="t-spec-row">
-                      <span className="t-spec-key">STATUS</span>
-                      <span className="t-spec-val text-[#40c463]">● ACTIVE PRODUCTION</span>
+                      <span className="t-spec-key">{t("STATUS", "STATUT")}</span>
+                      <span className="t-spec-val text-[#40c463]">{t("● ACTIVE PRODUCTION", "● EN PRODUCTION")}</span>
                     </div>
                   </div>
 
@@ -186,7 +188,7 @@ export const DevPassCard = forwardRef<HTMLDivElement, DevPassCardProps>(
                       <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
                         <Image
                           src="/devpass-cat.png"
-                          alt="DevPass Companion Mascot"
+                          alt={t("DevPass Companion Mascot", "Mascotte du DevPass")}
                           width={120}
                           height={120}
                           className="object-contain w-full h-full drop-shadow-[0_0_8px_rgba(255,255,255,0.45)] drop-shadow-[0_4px_16px_rgba(124,58,237,0.35)] transition-transform duration-300 group-hover/cat:scale-105"
