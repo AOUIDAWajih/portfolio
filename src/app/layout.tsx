@@ -176,9 +176,11 @@ export default function RootLayout({
             <SmoothScroll />
             <JsonLd />
             <DynamicFavicon />
-            <CommandPalette />
             <ImageProtection />
-            <LangProvider>{children}</LangProvider>
+            <LangProvider>
+              <CommandPalette />
+              {children}
+            </LangProvider>
         </MotionConfig>
       </body>
     </html>
