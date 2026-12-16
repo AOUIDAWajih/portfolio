@@ -30,6 +30,15 @@ export interface ProjectFr {
 }
 
 export const projectsFr: Record<number, ProjectFr> = {
+  8: {
+    tag: "RAG · MLOps · Full-Stack",
+    subtitle: "Plateforme IA de production pour le support client",
+    description:
+      "L'utilisateur importe ses documents et l'IA répond avec ses sources, classe les tickets (catégorie, sentiment, priorité), prépare des réponses validées par un humain et transmet les cas incertains à une personne. La recherche et la classification sont mesurées sur des jeux d'évaluation, avec les limites publiées dans l'application.",
+    pills: ["RAG", "MLOps", "Humain dans la boucle"],
+    metricLabels: ["Recall@5 (24 questions de test)", "F1 catégorie (40 messages de test)"],
+    categoryBadge: "IA EN PRODUCTION",
+  },
   1: {
     tag: "Full-Stack · SaaS",
     subtitle: "Carte de fidélité à tampons pour les commerces",

@@ -64,6 +64,19 @@ export const skillCategories: SkillCategory[] = ["AI / ML", "Web & Backend", "Cl
 
 export const projects: Project[] = [
   {
+    id: 8,
+    title: "AIFlow",
+    subtitle: "Production AI Platform",
+    description:
+      "Customer support AI: cited answers from your documents, ticket classification, human-approved replies. FastAPI, PostgreSQL, Qdrant, scikit-learn, Next.js, MLflow.",
+    tech: ["FastAPI", "Qdrant", "scikit-learn", "Next.js"],
+    live: null,
+    featured: true,
+    size: "large",
+    tag: "RAG · MLOps",
+    color: "#10b981",
+  },
+  {
     id: 5,
     title: "Kachet",
     subtitle: "Digital Stamp Loyalty Card",

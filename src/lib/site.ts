@@ -27,6 +27,12 @@ export interface SiteProject {
 
 export const SITE_PROJECTS: readonly SiteProject[] = [
   {
+    title: "AIFlow",
+    description:
+      "Production AI platform for customer support: answers with cited sources, ticket classification, human-approved replies (FastAPI, Qdrant, scikit-learn, Next.js, MLflow).",
+    tag: "RAG · MLOps",
+  },
+  {
     title: "Kachet",
     description:
       "Digital stamp loyalty card sold to local businesses in France: QR scan by staff and merchant dashboard (FastAPI, PostgreSQL, Next.js).",
