@@ -45,8 +45,35 @@ interface ProjectShowcase {
 
 const PROJECT_SHOWCASES: ProjectShowcase[] = [
   {
-    id: 1,
+    id: 8,
     categoryNumber: "01",
+    tag: "RAG · MLOps · Full-Stack",
+    categoryBadge: "PRODUCTION AI",
+    title: "AIFlow",
+    subtitle: "Production AI Platform for Customer Support",
+    description:
+      "Users import their documents and the AI answers with cited sources, classifies tickets (category, sentiment, priority), drafts replies that a human approves, and hands unclear cases to a person. Retrieval and classification are measured on evaluation sets, with the limits published in the app.",
+    metrics: [
+      { value: "0.958", label: "Recall@5 (24 test questions)", icon: "sparkles" },
+      { value: "0.685", label: "Category F1 (40 test messages)", icon: "activity" },
+    ],
+    pills: ["RAG", "MLOps", "Human-in-the-loop"],
+    techStack: ["FastAPI", "PostgreSQL", "Qdrant", "scikit-learn", "Next.js", "Docker", "MLflow", "Prometheus"],
+    liveUrl: null,
+    mockupImage: "/project-aiflow.webp",
+    bgGradient: "from-[#062a24] via-[#0b3d34] to-[#04181a]",
+    watermarkText: "AIFLOW",
+    innerGlow: "bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.30),transparent_70%)]",
+    accentBadgeColor: "#10b981",
+    hudChips: [
+      { title: "Cited answers", subtitle: "Sources from your documents", status: "live" },
+      { title: "Human approval", subtitle: "Before any reply is sent", status: "metric" },
+    ],
+    marqueeItems: ["AIFLOW", "RAG", "QDRANT", "MLFLOW", "FASTAPI", "CI / CD"],
+  },
+  {
+    id: 1,
+    categoryNumber: "02",
     tag: "Full-Stack · SaaS",
     categoryBadge: "MY PRODUCT",
     title: "Kachet",
@@ -73,7 +100,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 2,
-    categoryNumber: "02",
+    categoryNumber: "03",
     tag: "Web · 3D · Augmented Reality",
     categoryBadge: "MY PRODUCT",
     title: "MenuView",
@@ -100,7 +127,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 3,
-    categoryNumber: "03",
+    categoryNumber: "04",
     tag: "Company · Digital Solutions",
     categoryBadge: "MY COMPANY",
     title: "Nexora",
@@ -127,7 +154,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 4,
-    categoryNumber: "04",
+    categoryNumber: "05",
     tag: "NLP · LLM · Summarization",
     categoryBadge: "KAGGLE · 1ST PLACE",
     title: "Kaggle Medical Summarization",
@@ -155,7 +182,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 5,
-    categoryNumber: "05",
+    categoryNumber: "06",
     tag: "RAG · Multi-Agent Systems",
     categoryBadge: "AGENTIC AI",
     title: "Agentic AI RAG",
@@ -183,7 +210,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 6,
-    categoryNumber: "06",
+    categoryNumber: "07",
     tag: "Computer Vision · Deep Learning",
     categoryBadge: "DEEP LEARNING",
     title: "Emotion Detection CNN",
@@ -211,7 +238,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 7,
-    categoryNumber: "07",
+    categoryNumber: "08",
     tag: "LLM · Fine-Tuning",
     categoryBadge: "GENERATIVE AI",
     title: "Mistral-7B QLoRA",
