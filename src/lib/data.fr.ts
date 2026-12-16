@@ -39,6 +39,15 @@ export const projectsFr: Record<number, ProjectFr> = {
     metricLabels: ["Recall@5 (24 questions de test)", "F1 catégorie (40 messages de test)"],
     categoryBadge: "IA EN PRODUCTION",
   },
+  9: {
+    tag: "Vision par ordinateur · IA embarquée",
+    subtitle: "La vision par ordinateur, dans le navigateur",
+    description:
+      "Détection d'objets (YOLOv8n), segmentation et classification tournent sur l'appareil du visiteur avec ONNX Runtime Web, en WebGPU avec repli WASM. Aucun serveur : les images ne quittent jamais la page. Les modèles sont exportés de PyTorch vers ONNX, et des tests navigateur vérifient que le site reproduit les résultats de Python.",
+    pills: ["Vision par ordinateur", "ONNX", "Confidentialité"],
+    metricLabels: ["Modèles exécutés dans le navigateur", "Médiane MobileNetV3-S (WASM, CPU)"],
+    categoryBadge: "IA DANS LE NAVIGATEUR",
+  },
   1: {
     tag: "Full-Stack · SaaS",
     subtitle: "Carte de fidélité à tampons pour les commerces",

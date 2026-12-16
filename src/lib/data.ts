@@ -78,6 +78,20 @@ export const projects: Project[] = [
     color: "#10b981",
   },
   {
+    id: 9,
+    title: "Vision AI Analyzer",
+    subtitle: "Browser Computer Vision",
+    description:
+      "Object detection, segmentation and classification running in the browser with ONNX Runtime Web (WebGPU / WASM). No backend, images never uploaded. PyTorch, ONNX, YOLOv8, Next.js.",
+    tech: ["PyTorch", "ONNX", "WebGPU", "Next.js"],
+    github: "https://github.com/AOUIDAWajih/vision-ai-analyzer",
+    live: "https://aouidawajih-vision-ai.vercel.app",
+    featured: true,
+    size: "large",
+    tag: "Computer Vision",
+    color: "#3ddc84",
+  },
+  {
     id: 5,
     title: "Kachet",
     subtitle: "Digital Stamp Loyalty Card",

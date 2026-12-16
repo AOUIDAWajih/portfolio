@@ -156,6 +156,7 @@ interface StructuredDataGraph {
 
 const PROJECT_MEDIA_MAP: Record<string, { image?: string; languages: string }> = {
   AIFlow: { languages: "Python, TypeScript" },
+  "Vision AI Analyzer": { languages: "TypeScript, Python" },
   Kachet: { languages: "Python, TypeScript" },
   MenuView: { languages: "JavaScript" },
   Nexora: { languages: "JavaScript, HTML, CSS" },

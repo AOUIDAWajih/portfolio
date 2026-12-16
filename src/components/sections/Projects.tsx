@@ -73,8 +73,36 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     marqueeItems: ["AIFLOW", "RAG", "QDRANT", "MLFLOW", "FASTAPI", "CI / CD"],
   },
   {
-    id: 1,
+    id: 9,
     categoryNumber: "02",
+    tag: "Computer Vision · Edge AI",
+    categoryBadge: "BROWSER AI",
+    title: "Vision AI Analyzer",
+    subtitle: "Computer Vision That Runs in the Browser",
+    description:
+      "Object detection (YOLOv8n), segmentation and classification run on the visitor's own device with ONNX Runtime Web, WebGPU first with a WASM fallback. No backend: images never leave the page. Models are exported from PyTorch to ONNX, and browser tests check that the site reproduces the Python results.",
+    metrics: [
+      { value: "4", label: "Models running in the browser", icon: "sparkles" },
+      { value: "20.8 ms", label: "MobileNetV3-S median (WASM, CPU)", icon: "zap" },
+    ],
+    pills: ["Computer Vision", "ONNX", "Privacy-first"],
+    techStack: ["PyTorch", "ONNX Runtime Web", "WebGPU", "YOLOv8", "Next.js", "TypeScript", "Playwright", "Docker"],
+    githubUrl: "https://github.com/AOUIDAWajih/vision-ai-analyzer",
+    liveUrl: "https://aouidawajih-vision-ai.vercel.app",
+    mockupImage: "/project-vision-ai.webp",
+    bgGradient: "from-[#0a1f12] via-[#0f2e1b] to-[#06140c]",
+    watermarkText: "VISION",
+    innerGlow: "bg-[radial-gradient(ellipse_at_top_right,rgba(61,220,132,0.28),transparent_70%)]",
+    accentBadgeColor: "#3ddc84",
+    hudChips: [
+      { title: "WebGPU / WASM", subtitle: "Inference on your device", status: "live" },
+      { title: "Browser = Python", subtitle: "Results checked in CI", status: "success" },
+    ],
+    marqueeItems: ["VISION AI", "YOLOV8", "ONNX", "WEBGPU", "PYTORCH", "PLAYWRIGHT"],
+  },
+  {
+    id: 1,
+    categoryNumber: "03",
     tag: "Full-Stack · SaaS",
     categoryBadge: "MY PRODUCT",
     title: "Kachet",
@@ -101,7 +129,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 2,
-    categoryNumber: "03",
+    categoryNumber: "04",
     tag: "Web · 3D · Augmented Reality",
     categoryBadge: "MY PRODUCT",
     title: "MenuView",
@@ -128,7 +156,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 3,
-    categoryNumber: "04",
+    categoryNumber: "05",
     tag: "Company · Digital Solutions",
     categoryBadge: "MY COMPANY",
     title: "Nexora",
@@ -155,7 +183,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 4,
-    categoryNumber: "05",
+    categoryNumber: "06",
     tag: "NLP · LLM · Summarization",
     categoryBadge: "KAGGLE · 1ST PLACE",
     title: "Kaggle Medical Summarization",
@@ -183,7 +211,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 5,
-    categoryNumber: "06",
+    categoryNumber: "07",
     tag: "RAG · Multi-Agent Systems",
     categoryBadge: "AGENTIC AI",
     title: "Agentic AI RAG",
@@ -211,7 +239,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 6,
-    categoryNumber: "07",
+    categoryNumber: "08",
     tag: "Computer Vision · Deep Learning",
     categoryBadge: "DEEP LEARNING",
     title: "Emotion Detection CNN",
@@ -239,7 +267,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 7,
-    categoryNumber: "08",
+    categoryNumber: "09",
     tag: "LLM · Fine-Tuning",
     categoryBadge: "GENERATIVE AI",
     title: "Mistral-7B QLoRA",

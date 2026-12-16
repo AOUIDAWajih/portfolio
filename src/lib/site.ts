@@ -34,6 +34,14 @@ export const SITE_PROJECTS: readonly SiteProject[] = [
     tag: "RAG · MLOps",
   },
   {
+    title: "Vision AI Analyzer",
+    description:
+      "Computer vision in the browser: object detection (YOLOv8n), segmentation and classification with ONNX Runtime Web, WebGPU or WASM, no backend (PyTorch, ONNX, Next.js).",
+    github: "https://github.com/AOUIDAWajih/vision-ai-analyzer",
+    live: "https://aouidawajih-vision-ai.vercel.app",
+    tag: "Computer Vision",
+  },
+  {
     title: "Kachet",
     description:
       "Digital stamp loyalty card sold to local businesses in France: QR scan by staff and merchant dashboard (FastAPI, PostgreSQL, Next.js).",
