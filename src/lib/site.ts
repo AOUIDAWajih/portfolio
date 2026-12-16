@@ -30,6 +30,7 @@ export const SITE_PROJECTS: readonly SiteProject[] = [
     title: "AIFlow",
     description:
       "Production AI platform for customer support: answers with cited sources, ticket classification, human-approved replies (FastAPI, Qdrant, scikit-learn, Next.js, MLflow).",
+    github: "https://github.com/AOUIDAWajih/aiflow",
     tag: "RAG · MLOps",
   },
   {
