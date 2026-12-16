@@ -59,6 +59,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     ],
     pills: ["RAG", "MLOps", "Human-in-the-loop"],
     techStack: ["FastAPI", "PostgreSQL", "Qdrant", "scikit-learn", "Next.js", "Docker", "MLflow", "Prometheus"],
+    githubUrl: "https://github.com/AOUIDAWajih/aiflow",
     liveUrl: null,
     mockupImage: "/project-aiflow.webp",
     bgGradient: "from-[#062a24] via-[#0b3d34] to-[#04181a]",

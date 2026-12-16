@@ -70,6 +70,7 @@ export const projects: Project[] = [
     description:
       "Customer support AI: cited answers from your documents, ticket classification, human-approved replies. FastAPI, PostgreSQL, Qdrant, scikit-learn, Next.js, MLflow.",
     tech: ["FastAPI", "Qdrant", "scikit-learn", "Next.js"],
+    github: "https://github.com/AOUIDAWajih/aiflow",
     live: null,
     featured: true,
     size: "large",
