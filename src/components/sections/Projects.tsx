@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { gsap, useGSAP, ScrollTrigger, isReducedMotion } from "@/lib/gsap";
 import { usePauseOffscreenAnimation } from "@/lib/usePauseOffscreenAnimation";
 import { attachHeadingTilt } from "@/lib/useHeadingTilt";
@@ -295,6 +295,41 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
 ];
 
+/**
+ * Sticky wrapper for one stacked card. It pins at 75px + index * 22px when the
+ * card fits in the window; when it does not, it pins lower (even above the
+ * top) so the card only sticks once its bottom, with the links, is in view.
+ */
+function StickyCard({ index, children }: { index: number; children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const base = 75 + index * 22;
+  const [top, setTop] = useState(base);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => setTop(Math.min(base, window.innerHeight - el.offsetHeight - 16));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [base]);
+
+  return (
+    <div
+      ref={ref}
+      className="sticky w-full mb-14 sm:mb-20 lg:mb-28 last:mb-[90vh]"
+      style={{ top: `${top}px`, zIndex: 10 + index }}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function Projects() {
   const { t, lang } = useLang();
   const sectionRef = useRef<HTMLElement>(null);
@@ -492,15 +527,7 @@ export default function Projects() {
           const currentTab = activeTab[project.id] || "overview";
 
           return (
-            <div
-              key={project.id}
-              className="sticky w-full mb-14 sm:mb-20 lg:mb-28 last:mb-[90vh]"
-              style={{
-                // Incrementally tiered sticky top offset: 75px + (index * 22px)
-                top: `calc(75px + ${index * 22}px)`,
-                zIndex: 10 + index,
-              }}
-            >
+            <StickyCard key={project.id} index={index}>
               {/* Outer Card Shell with Framer Nuance Styling */}
               <div className="relative w-full rounded-[28px] sm:rounded-[36px] lg:rounded-[44px] bg-white border border-[#26352A]/10 shadow-[0_25px_60px_-15px_rgba(38,53,42,0.12),0_2px_8px_rgba(0,0,0,0.04)] p-6 sm:p-8 lg:p-10 xl:p-12 overflow-hidden transition-all duration-300 hover:shadow-[0_30px_70px_-15px_rgba(38,53,42,0.18)]">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -704,7 +731,7 @@ export default function Projects() {
 
                 </div>
               </div>
-            </div>
+            </StickyCard>
           );
         })}
         {/* Spacer buffer to allow the final cards to dock seamlessly without premature unsticking */}
