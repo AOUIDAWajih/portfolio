@@ -34,6 +34,14 @@ export const SITE_PROJECTS: readonly SiteProject[] = [
     tag: "RAG · MLOps",
   },
   {
+    title: "DocMind AI",
+    description:
+      "Grounded document Q&A: answers cite their page and passage, and the app refuses when the documents don't hold the answer; Private mode runs fully in the browser (FastAPI, LangChain, pgvector, Supabase, Next.js, WebGPU).",
+    github: "https://github.com/AOUIDAWajih/docmind",
+    live: "https://docmind-app-lovat.vercel.app",
+    tag: "RAG · Grounded AI",
+  },
+  {
     title: "Vision AI Analyzer",
     description:
       "Computer vision in the browser: object detection (YOLOv8n), segmentation and classification with ONNX Runtime Web, WebGPU or WASM, no backend (PyTorch, ONNX, Next.js).",

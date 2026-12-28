@@ -39,6 +39,15 @@ export const projectsFr: Record<number, ProjectFr> = {
     metricLabels: ["Recall@5 (24 questions de test)", "F1 catégorie (40 messages de test)"],
     categoryBadge: "IA EN PRODUCTION",
   },
+  10: {
+    tag: "RAG · IA ancrée · Full-Stack",
+    subtitle: "Des réponses tirées de tes documents, et de rien d'autre",
+    description:
+      "On dépose des PDF, des fichiers Word ou des notes, puis on pose ses questions. Chaque affirmation cite la page d'où elle vient : un clic sur le marqueur ouvre le passage source, avec la phrase d'appui surlignée. Quand les documents ne contiennent pas la réponse, DocMind le dit au lieu d'inventer. Un mode Privé fait tourner toute la chaîne dans le navigateur, documents compris.",
+    pills: ["RAG", "Réponses citées", "Confidentialité"],
+    metricLabels: ["Recall@3 (18 questions de test)", "Questions pièges refusées"],
+    categoryBadge: "DÉMO EN LIGNE",
+  },
   9: {
     tag: "Vision par ordinateur · IA embarquée",
     subtitle: "La vision par ordinateur, dans le navigateur",

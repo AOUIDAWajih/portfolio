@@ -73,8 +73,36 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
     marqueeItems: ["AIFLOW", "RAG", "QDRANT", "MLFLOW", "FASTAPI", "CI / CD"],
   },
   {
-    id: 9,
+    id: 10,
     categoryNumber: "02",
+    tag: "RAG · Grounded AI · Full-Stack",
+    categoryBadge: "LIVE DEMO",
+    title: "DocMind AI",
+    subtitle: "Answers From Your Documents, and Nothing Else",
+    description:
+      "Upload PDFs, Word files or notes, then ask questions. Every claim cites the page it comes from: click the marker to read the source passage with the supporting sentence highlighted. When the documents don't contain the answer, DocMind says so instead of guessing. A Private mode runs the whole pipeline in the browser, documents included.",
+    metrics: [
+      { value: "100%", label: "Recall@3 (18 test questions)", icon: "sparkles" },
+      { value: "8 / 8", label: "Trap questions refused", icon: "shield" },
+    ],
+    pills: ["RAG", "Cited answers", "Privacy-first"],
+    techStack: ["FastAPI", "LangChain", "pgvector", "ONNX Runtime", "Supabase", "Next.js", "WebGPU", "Docker"],
+    githubUrl: "https://github.com/AOUIDAWajih/docmind",
+    liveUrl: "https://docmind-app-lovat.vercel.app",
+    mockupImage: "/project-docmind.webp",
+    bgGradient: "from-[#141a26] via-[#1c2433] to-[#0b1019]",
+    watermarkText: "DOCMIND",
+    innerGlow: "bg-[radial-gradient(ellipse_at_top_right,rgba(255,228,92,0.22),transparent_70%)]",
+    accentBadgeColor: "#ffe45c",
+    hudChips: [
+      { title: "Cited answers", subtitle: "Page and passage for each claim", status: "live" },
+      { title: "Refuses to guess", subtitle: "No evidence, no answer", status: "success" },
+    ],
+    marqueeItems: ["DOCMIND", "RAG", "PGVECTOR", "LANGCHAIN", "SUPABASE", "WEBGPU"],
+  },
+  {
+    id: 9,
+    categoryNumber: "03",
     tag: "Computer Vision · Edge AI",
     categoryBadge: "BROWSER AI",
     title: "Vision AI Analyzer",
@@ -102,7 +130,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 1,
-    categoryNumber: "03",
+    categoryNumber: "04",
     tag: "Full-Stack · SaaS",
     categoryBadge: "MY PRODUCT",
     title: "Kachet",
@@ -129,7 +157,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 2,
-    categoryNumber: "04",
+    categoryNumber: "05",
     tag: "Web · 3D · Augmented Reality",
     categoryBadge: "MY PRODUCT",
     title: "MenuView",
@@ -156,7 +184,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 3,
-    categoryNumber: "05",
+    categoryNumber: "06",
     tag: "Company · Digital Solutions",
     categoryBadge: "MY COMPANY",
     title: "Nexora",
@@ -183,7 +211,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 4,
-    categoryNumber: "06",
+    categoryNumber: "07",
     tag: "NLP · LLM · Summarization",
     categoryBadge: "KAGGLE · 1ST PLACE",
     title: "Kaggle Medical Summarization",
@@ -211,7 +239,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 5,
-    categoryNumber: "07",
+    categoryNumber: "08",
     tag: "RAG · Multi-Agent Systems",
     categoryBadge: "AGENTIC AI",
     title: "Agentic AI RAG",
@@ -239,7 +267,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 6,
-    categoryNumber: "08",
+    categoryNumber: "09",
     tag: "Computer Vision · Deep Learning",
     categoryBadge: "DEEP LEARNING",
     title: "Emotion Detection CNN",
@@ -267,7 +295,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 7,
-    categoryNumber: "09",
+    categoryNumber: "10",
     tag: "LLM · Fine-Tuning",
     categoryBadge: "GENERATIVE AI",
     title: "Mistral-7B QLoRA",

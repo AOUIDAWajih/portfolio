@@ -78,6 +78,20 @@ export const projects: Project[] = [
     color: "#10b981",
   },
   {
+    id: 10,
+    title: "DocMind AI",
+    subtitle: "Grounded Document Q&A",
+    description:
+      "Ask questions about your documents: every answer cites its page and passage, and the app refuses when the documents don't hold the answer. Private mode runs fully in the browser. FastAPI, LangChain, pgvector, Supabase, Next.js, WebGPU.",
+    tech: ["FastAPI", "pgvector", "Supabase", "Next.js"],
+    github: "https://github.com/AOUIDAWajih/docmind",
+    live: "https://docmind-app-lovat.vercel.app",
+    featured: true,
+    size: "large",
+    tag: "RAG · Grounded AI",
+    color: "#ffe45c",
+  },
+  {
     id: 9,
     title: "Vision AI Analyzer",
     subtitle: "Browser Computer Vision",
