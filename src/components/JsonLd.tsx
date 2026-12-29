@@ -155,6 +155,7 @@ interface StructuredDataGraph {
 }
 
 const PROJECT_MEDIA_MAP: Record<string, { image?: string; languages: string }> = {
+  "Industrial Vision AI": { languages: "Python, TypeScript" },
   AIFlow: { languages: "Python, TypeScript" },
   "DocMind AI": { languages: "Python, TypeScript" },
   "Vision AI Analyzer": { languages: "TypeScript, Python" },

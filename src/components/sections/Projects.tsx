@@ -45,8 +45,36 @@ interface ProjectShowcase {
 
 const PROJECT_SHOWCASES: ProjectShowcase[] = [
   {
-    id: 8,
+    id: 11,
     categoryNumber: "01",
+    tag: "Computer Vision · Full-Stack",
+    categoryBadge: "LIVE DEMO",
+    title: "Industrial Vision AI",
+    subtitle: "AI Visual Inspection of Metal Parts",
+    description:
+      "Upload a photo of a metal nut: the app outlines and measures the anomalies, then decides whether the part is conforming, non-conforming or needs a manual review, with a PDF report. The model learned from defect-free parts only (PatchCore) and runs on CPU without PyTorch. Test results are published with their limits. Sample photos: MVTec AD, CC BY-NC-SA 4.0.",
+    metrics: [
+      { value: "0 / 48", label: "Defects missed (59 test images)", icon: "shield" },
+      { value: "0.984", label: "Pixel AUROC (same test set)", icon: "activity" },
+    ],
+    pills: ["Anomaly Detection", "ONNX", "Quality Control"],
+    techStack: ["PyTorch", "ONNX Runtime", "OpenCV", "FastAPI", "PostgreSQL", "React", "Playwright", "Docker"],
+    githubUrl: "https://github.com/AOUIDAWajih/industrial-vision-ai",
+    liveUrl: "https://industrial-vision-ai.vercel.app",
+    mockupImage: "/project-industrial-vision.webp",
+    bgGradient: "from-[#1a2350] via-[#17181f] to-[#0c0d12]",
+    watermarkText: "INSPECTION",
+    innerGlow: "bg-[radial-gradient(ellipse_at_top_right,rgba(255,191,0,0.24),transparent_70%)]",
+    accentBadgeColor: "#ffbf00",
+    hudChips: [
+      { title: "Defects located", subtitle: "Outline, heat map, measurements", status: "live" },
+      { title: "Explained decision", subtitle: "Model output and quality rules apart", status: "success" },
+    ],
+    marqueeItems: ["INDUSTRIAL VISION", "PATCHCORE", "ONNX", "OPENCV", "FASTAPI", "REACT"],
+  },
+  {
+    id: 8,
+    categoryNumber: "02",
     tag: "RAG · MLOps · Full-Stack",
     categoryBadge: "PRODUCTION AI",
     title: "AIFlow",
@@ -74,7 +102,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 10,
-    categoryNumber: "02",
+    categoryNumber: "03",
     tag: "RAG · Grounded AI · Full-Stack",
     categoryBadge: "LIVE DEMO",
     title: "DocMind AI",
@@ -102,7 +130,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 9,
-    categoryNumber: "03",
+    categoryNumber: "04",
     tag: "Computer Vision · Edge AI",
     categoryBadge: "BROWSER AI",
     title: "Vision AI Analyzer",
@@ -130,7 +158,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 1,
-    categoryNumber: "04",
+    categoryNumber: "05",
     tag: "Full-Stack · SaaS",
     categoryBadge: "MY PRODUCT",
     title: "Kachet",
@@ -157,7 +185,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 2,
-    categoryNumber: "05",
+    categoryNumber: "06",
     tag: "Web · 3D · Augmented Reality",
     categoryBadge: "MY PRODUCT",
     title: "MenuView",
@@ -184,7 +212,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 3,
-    categoryNumber: "06",
+    categoryNumber: "07",
     tag: "Company · Digital Solutions",
     categoryBadge: "MY COMPANY",
     title: "Nexora",
@@ -211,7 +239,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 4,
-    categoryNumber: "07",
+    categoryNumber: "08",
     tag: "NLP · LLM · Summarization",
     categoryBadge: "KAGGLE · 1ST PLACE",
     title: "Kaggle Medical Summarization",
@@ -239,7 +267,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 5,
-    categoryNumber: "08",
+    categoryNumber: "09",
     tag: "RAG · Multi-Agent Systems",
     categoryBadge: "AGENTIC AI",
     title: "Agentic AI RAG",
@@ -267,7 +295,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 6,
-    categoryNumber: "09",
+    categoryNumber: "10",
     tag: "Computer Vision · Deep Learning",
     categoryBadge: "DEEP LEARNING",
     title: "Emotion Detection CNN",
@@ -295,7 +323,7 @@ const PROJECT_SHOWCASES: ProjectShowcase[] = [
   },
   {
     id: 7,
-    categoryNumber: "10",
+    categoryNumber: "11",
     tag: "LLM · Fine-Tuning",
     categoryBadge: "GENERATIVE AI",
     title: "Mistral-7B QLoRA",

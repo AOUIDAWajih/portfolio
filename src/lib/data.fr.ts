@@ -30,6 +30,15 @@ export interface ProjectFr {
 }
 
 export const projectsFr: Record<number, ProjectFr> = {
+  11: {
+    tag: "Vision IA · Full-Stack",
+    subtitle: "Contrôle visuel de pièces métalliques par IA",
+    description:
+      "On envoie la photo d'un écrou métallique : l'application entoure et mesure les anomalies, puis décide si la pièce est conforme, non conforme ou à vérifier, avec un rapport PDF. Le modèle a appris sur des pièces sans défaut (PatchCore) et tourne sur CPU, sans PyTorch. Tests publiés avec leurs limites. Photos : MVTec AD, CC BY-NC-SA 4.0.",
+    pills: ["Détection d'anomalies", "ONNX", "Qualité"],
+    metricLabels: ["Défauts manqués (59 images de test)", "AUROC pixel (même jeu de test)"],
+    categoryBadge: "DÉMO EN LIGNE",
+  },
   8: {
     tag: "RAG · MLOps · Full-Stack",
     subtitle: "Plateforme IA de production pour le support client",

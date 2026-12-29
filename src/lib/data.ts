@@ -64,6 +64,20 @@ export const skillCategories: SkillCategory[] = ["AI / ML", "Web & Backend", "Cl
 
 export const projects: Project[] = [
   {
+    id: 11,
+    title: "Industrial Vision AI",
+    subtitle: "AI Visual Inspection",
+    description:
+      "Visual quality inspection of metal parts: anomalies are outlined, measured and turned into a conforming, non-conforming or review decision with a PDF report. Trained on defect-free parts only. PyTorch, ONNX Runtime, OpenCV, FastAPI, PostgreSQL, React.",
+    tech: ["PyTorch", "ONNX", "FastAPI", "React"],
+    github: "https://github.com/AOUIDAWajih/industrial-vision-ai",
+    live: "https://industrial-vision-ai.vercel.app",
+    featured: true,
+    size: "large",
+    tag: "Computer Vision",
+    color: "#ffbf00",
+  },
+  {
     id: 8,
     title: "AIFlow",
     subtitle: "Production AI Platform",

@@ -12,6 +12,10 @@
 
 ## Projects
 
+- Industrial Vision AI: https://industrial-vision-ai.vercel.app (AI visual inspection of metal parts, anomaly detection, code: https://github.com/AOUIDAWajih/industrial-vision-ai).
+- AIFlow: https://github.com/AOUIDAWajih/aiflow (production AI platform for customer support, RAG, MLOps).
+- DocMind AI: https://docmind-app-lovat.vercel.app (document Q&A with cited answers, code: https://github.com/AOUIDAWajih/docmind).
+- Vision AI Analyzer: https://aouidawajih-vision-ai.vercel.app (computer vision in the browser, code: https://github.com/AOUIDAWajih/vision-ai-analyzer).
 - Kachet: https://kachet-web.vercel.app/vitrine/index.html (digital stamp loyalty card for local shops).
 - MenuView: https://plat3d.vercel.app/demo/ (3D augmented reality restaurant menu).
 - Nexora: https://mon-commerce-sigma.vercel.app/ (digital solutions brand).

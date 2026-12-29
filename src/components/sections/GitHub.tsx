@@ -33,11 +33,10 @@ import GitHubContributionCalendar from "@/components/ui/GitHubContributionCalend
 interface GitHubRepo {
   name: string;
   description: string;
+  descriptionFr: string;
   stars: number;
   forks: number;
   language: string;
-  color?: string;
-  html_url?: string;
 }
 
 interface LanguageShare {
@@ -53,42 +52,39 @@ interface LatestCommit {
   url: string;
 }
 
-const defaultRepos: GitHubRepo[] = [
+/** The four latest complete projects, newest first. GitHub only refreshes their stars, forks and language. */
+const featuredRepos: GitHubRepo[] = [
   {
-    name: "kaggle-medical-summarization",
-    description: "1st place Kaggle: LLM summarization of medical scientific articles",
-    stars: 0,
-    forks: 0,
-    language: "Jupyter Notebook",
-    color: "#DA5B0B",
-    html_url: `${personal.github}/kaggle-medical-summarization`,
-  },
-  {
-    name: "agentic-ai-rag",
-    description: "Multi-agent system with RAG (Streamlit, ChromaDB) for business data",
+    name: "industrial-vision-ai",
+    description: "AI visual inspection of metal parts: defects located, measured and explained (PatchCore, FastAPI, React)",
+    descriptionFr: "Contrôle visuel de pièces métalliques par IA : défauts localisés, mesurés et expliqués (PatchCore, FastAPI, React)",
     stars: 0,
     forks: 0,
     language: "Python",
-    color: "#3572A5",
-    html_url: `${personal.github}/agentic-ai-rag`,
   },
   {
-    name: "emotion-detection-cnn",
-    description: "CNN from scratch recognizing 7 facial emotions (FER-2013)",
+    name: "docmind",
+    description: "Document Q&A that cites its sources and refuses to guess (RAG, pgvector, FastAPI, Next.js)",
+    descriptionFr: "Questions-réponses sur documents, avec sources citées et refus d'inventer (RAG, pgvector, FastAPI, Next.js)",
     stars: 0,
     forks: 0,
-    language: "Jupyter Notebook",
-    color: "#DA5B0B",
-    html_url: `${personal.github}/emotion-detection-cnn`,
+    language: "JavaScript",
   },
   {
-    name: "mistral-qlora-finetuning",
-    description: "Mistral-7B fine-tuning with PEFT and QLoRA",
+    name: "vision-ai-analyzer",
+    description: "Computer vision in the browser: YOLOv8n detection, segmentation and classification (ONNX, WebGPU)",
+    descriptionFr: "Vision par ordinateur dans le navigateur : détection YOLOv8n, segmentation et classification (ONNX, WebGPU)",
     stars: 0,
     forks: 0,
-    language: "Jupyter Notebook",
-    color: "#DA5B0B",
-    html_url: `${personal.github}/mistral-qlora-finetuning`,
+    language: "TypeScript",
+  },
+  {
+    name: "aiflow",
+    description: "AI platform for customer support: cited answers, ticket classification, human approval (RAG, MLOps)",
+    descriptionFr: "Plateforme IA pour le support client : réponses sourcées, classement des tickets, validation humaine (RAG, MLOps)",
+    stars: 0,
+    forks: 0,
+    language: "Python",
   },
 ];
 
@@ -132,7 +128,7 @@ export default function GitHubActivity() {
   const { t } = useLang();
   const sectionRef = useRef<HTMLDivElement>(null);
   usePauseOffscreenAnimation(sectionRef);
-  const [repos, setRepos] = useState<GitHubRepo[]>(defaultRepos);
+  const [repos, setRepos] = useState<GitHubRepo[]>(featuredRepos);
   const [languages, setLanguages] = useState<LanguageShare[]>(defaultLanguages);
   const [copiedRepo, setCopiedRepo] = useState<string | null>(null);
   const [latestCommit, setLatestCommit] = useState<LatestCommit | null>({
@@ -193,16 +189,18 @@ export default function GitHubActivity() {
               acc + (r.stargazers_count || 0),
             0
           );
-          const mappedRepos: GitHubRepo[] = repoList.slice(0, 4).map((r) => ({
-            name: r.name,
-            description: r.description || "—",
-            stars: r.stargazers_count || 0,
-            forks: r.forks_count || 0,
-            language: r.language || "TypeScript",
-            html_url: r.html_url,
-            color: langColors[r.language] || "#83B9D0",
-          }));
-          setRepos(mappedRepos);
+          setRepos(
+            featuredRepos.map((repo) => {
+              const live = repoList.find((r: { name: string }) => r.name === repo.name);
+              if (!live) return repo;
+              return {
+                ...repo,
+                stars: live.stargazers_count || 0,
+                forks: live.forks_count || 0,
+                language: live.language || repo.language,
+              };
+            })
+          );
           setStats((prev) => ({
             ...prev,
             starsCount: totalStars > 0 ? totalStars : prev.starsCount,
@@ -540,13 +538,13 @@ export default function GitHubActivity() {
         </div>
 
         {/* ========================================================
-            TOP REPOSITORIES GRID (Arctic Frosted Cards with Ice Glow)
+            FEATURED REPOSITORIES GRID (Arctic Frosted Cards with Ice Glow)
             ======================================================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {repos.map((repo) => (
             <div key={repo.name} className="gh-repo-card">
               <motion.a
-                href={repo.html_url || `${personal.github}/${repo.name}`}
+                href={`${personal.github}/${repo.name}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ y: -4 }}
@@ -565,7 +563,7 @@ export default function GitHubActivity() {
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        const cloneCmd = `git clone ${repo.html_url || `${personal.github}/${repo.name}`}.git`;
+                        const cloneCmd = `git clone ${personal.github}/${repo.name}.git`;
                         navigator.clipboard.writeText(cloneCmd);
                         setCopiedRepo(repo.name);
                         setTimeout(() => setCopiedRepo(null), 2000);
@@ -592,13 +590,13 @@ export default function GitHubActivity() {
                   </div>
                 </div>
 
-                <p className="text-[#2E4657] text-xs leading-relaxed mb-4 font-sans font-normal">{repo.description}</p>
+                <p className="text-[#2E4657] text-xs leading-relaxed mb-4 font-sans font-normal">{t(repo.description, repo.descriptionFr)}</p>
 
                 <div className="flex items-center justify-between text-xs text-[#2E4657] font-mono pt-3 border-t border-[#DCE7ED]">
                   <div className="flex items-center gap-2">
                     <span
                       className="w-2.5 h-2.5 rounded-full shadow-xs"
-                      style={{ background: repo.color || langColors[repo.language] || "#83B9D0" }}
+                      style={{ background: langColors[repo.language] || "#83B9D0" }}
                     />
                     <span className="text-[#172B3A] font-medium">{repo.language}</span>
                   </div>

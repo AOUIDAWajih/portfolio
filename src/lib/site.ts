@@ -27,6 +27,14 @@ export interface SiteProject {
 
 export const SITE_PROJECTS: readonly SiteProject[] = [
   {
+    title: "Industrial Vision AI",
+    description:
+      "AI visual inspection of metal parts: anomaly detection trained on defect-free parts only, located and measured defects, quality decision and PDF report (PyTorch, ONNX Runtime, OpenCV, FastAPI, PostgreSQL, React).",
+    github: "https://github.com/AOUIDAWajih/industrial-vision-ai",
+    live: "https://industrial-vision-ai.vercel.app",
+    tag: "Computer Vision",
+  },
+  {
     title: "AIFlow",
     description:
       "Production AI platform for customer support: answers with cited sources, ticket classification, human-approved replies (FastAPI, Qdrant, scikit-learn, Next.js, MLflow).",
