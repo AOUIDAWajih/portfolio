@@ -120,7 +120,7 @@ export const projects: Project[] = [
     color: "#3ddc84",
   },
   {
-    id: 5,
+    id: 1,
     title: "Kachet",
     subtitle: "Digital Stamp Loyalty Card",
     description:
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     color: "#fb923c",
   },
   {
-    id: 6,
+    id: 2,
     title: "MenuView",
     subtitle: "3D Restaurant Menu in AR",
     description:
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     color: "#a855f7",
   },
   {
-    id: 7,
+    id: 3,
     title: "Nexora",
     subtitle: "Digital Solutions Brand",
     description:
@@ -159,7 +159,7 @@ export const projects: Project[] = [
     color: "#38bdf8",
   },
   {
-    id: 1,
+    id: 4,
     title: "Kaggle Medical Summarization",
     subtitle: "1st Place — Scientific Article Summarization",
     description:
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     color: "#d9ff5c",
   },
   {
-    id: 2,
+    id: 5,
     title: "Agentic AI RAG",
     subtitle: "Multi-Agent Business Analyst",
     description:
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     color: "#b8deff",
   },
   {
-    id: 3,
+    id: 6,
     title: "Emotion Detection CNN",
     subtitle: "Facial Emotion Recognition",
     description:
@@ -201,7 +201,7 @@ export const projects: Project[] = [
     color: "#22c55e",
   },
   {
-    id: 4,
+    id: 7,
     title: "Mistral-7B QLoRA",
     subtitle: "Parameter-Efficient Fine-Tuning",
     description:
